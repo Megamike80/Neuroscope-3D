@@ -22,9 +22,34 @@ function renderWebGLFallback(container, label) {
   `;
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isTabActive(tabId) {
+  if (document.hidden) return false;
+  const el = document.getElementById(tabId);
+  return Boolean(el && el.classList.contains('active'));
+}
+
+const prefersReducedMotionQuery = window.matchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)')
+  : { matches: false };
+
 // Gestione Navigazione a Schede
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
+    // Ferma eventuali timer automatici della scheda Allenamento
+    if (typeof trainingAutoTimer !== 'undefined' && trainingAutoTimer) {
+      clearInterval(trainingAutoTimer);
+      trainingAutoTimer = null;
+    }
+
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
@@ -249,7 +274,7 @@ function initNeuron3D() {
   nCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   nCamera.position.set(0, 0, 14.5);
 
-  nRenderer.setSize(w, h);
+  nRenderer.setSize(w, h, false);
   nRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(nRenderer.domElement);
 
@@ -380,30 +405,34 @@ function initNeuron3D() {
 
 function animateNeuron() {
   requestAnimationFrame(animateNeuron);
+  if (!isTabActive('tab-3d-neuron') || !nRenderer) return;
 
   nCurrentRotX += (nTargetRotX - nCurrentRotX) * 0.08;
   nCurrentRotY += (nTargetRotY - nCurrentRotY) * 0.08;
   neuronGroup.rotation.x = nCurrentRotX;
   neuronGroup.rotation.y = nCurrentRotY;
 
+  const reduced = prefersReducedMotionQuery.matches;
   const time = Date.now() * 0.002;
-  const pulse = 1.0 + (Math.sin(time * 3) * 0.08 * neuronCurrentEnergy);
+  const pulse = reduced ? 1.0 : 1.0 + (Math.sin(time * 3) * 0.08 * neuronCurrentEnergy);
   coreGlowMesh.scale.set(pulse, pulse, pulse);
-  coreGlowMesh.rotation.y += 0.01;
+  if (!reduced) coreGlowMesh.rotation.y += 0.01;
 
   // Movimento particelle d'ingresso azzurre verso il nucleo
-  const posArr = particlesMesh.geometry.attributes.position.array;
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    const pData = particleSpeeds[i];
-    pData.t += pData.speed * (0.2 + neuronCurrentEnergy * 1.5);
-    if (pData.t > 1.0) pData.t = 0.0;
+  if (!reduced && particlesMesh.visible) {
+    const posArr = particlesMesh.geometry.attributes.position.array;
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const pData = particleSpeeds[i];
+      pData.t += pData.speed * (0.2 + neuronCurrentEnergy * 1.5);
+      if (pData.t > 1.0) pData.t = 0.0;
 
-    const pt = pData.curve.getPoint(pData.t);
-    posArr[i * 3] = pt.x;
-    posArr[i * 3 + 1] = pt.y;
-    posArr[i * 3 + 2] = pt.z;
+      const pt = pData.curve.getPoint(pData.t);
+      posArr[i * 3] = pt.x;
+      posArr[i * 3 + 1] = pt.y;
+      posArr[i * 3 + 2] = pt.z;
+    }
+    particlesMesh.geometry.attributes.position.needsUpdate = true;
   }
-  particlesMesh.geometry.attributes.position.needsUpdate = true;
 
   nRenderer.render(nScene, nCamera);
 }
@@ -855,7 +884,7 @@ function initMapScene() {
   mapCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   mapCamera.position.set(0, 0, currentCameraZ);
 
-  mapRenderer.setSize(w, h);
+  mapRenderer.setSize(w, h, false);
   mapRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(mapRenderer.domElement);
 
@@ -1201,6 +1230,9 @@ function syncZoomUI(updateSliderInput = true) {
 // Loop di Animazione: Rotazione, Lerp Zoom e LOD Etichette
 function animateMap() {
   requestAnimationFrame(animateMap);
+  const realityEl = document.getElementById('reality-screen');
+  const realityOpen = realityEl && realityEl.style.display !== 'none';
+  if (!isTabActive('tab-semantic-map') || realityOpen || !mapRenderer) return;
 
   // Rotazione fluida con inerzia
   mapCurrentRotX += (mapTargetRotX - mapCurrentRotX) * 0.08;
@@ -1208,8 +1240,8 @@ function animateMap() {
   mapGroup.rotation.x = mapCurrentRotX;
   mapGroup.rotation.y = mapCurrentRotY;
 
-  // Auto-rotazione dolce se non si trascina
-  if (!mapMouseDown && activeBridgeId === 'all') {
+  // Auto-rotazione dolce se non si trascina (rispettando prefers-reduced-motion)
+  if (!mapMouseDown && activeBridgeId === 'all' && !prefersReducedMotionQuery.matches) {
     mapTargetRotY += 0.0012;
   }
 
@@ -1847,7 +1879,7 @@ function initTrainingScene() {
   tCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   tCamera.position.set(0, 0, 14.8);
 
-  tRenderer.setSize(w, h);
+  tRenderer.setSize(w, h, false);
   tRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(tRenderer.domElement);
 
@@ -1909,15 +1941,19 @@ function createLabeledTargetSphere(pos, colorHex, radius) {
 
 function animateTraining() {
   requestAnimationFrame(animateTraining);
+  if (!isTabActive('tab-learning') || !tRenderer) return;
+  const reduced = prefersReducedMotionQuery.matches;
   if (trainingAntenna) {
-    trainingCurrentDir.lerp(trainingTargetDir, 0.14).normalize();
+    trainingCurrentDir.lerp(trainingTargetDir, reduced ? 1.0 : 0.14).normalize();
     trainingAntenna.setDirection(trainingCurrentDir);
   }
-  if (targetSpheres.spaghetti) {
-    targetSpheres.spaghetti.rotation.y += 0.01;
-  }
-  if (targetSpheres.pietanze) {
-    targetSpheres.pietanze.rotation.y += 0.008;
+  if (!reduced) {
+    if (targetSpheres.spaghetti) {
+      targetSpheres.spaghetti.rotation.y += 0.01;
+    }
+    if (targetSpheres.pietanze) {
+      targetSpheres.pietanze.rotation.y += 0.008;
+    }
   }
   tRenderer.render(tScene, tCamera);
 }
@@ -2189,6 +2225,7 @@ let oTargetSprite = null;
 let energyBeams = [];
 let orchestraTimeouts = [];
 let currentOrchestraCandKey = null;
+let currentOrchestraData = null;
 
 // Vocabolario e Scenari Determinato della Scatola delle Parole (Per Ragazzi)
 const orchestraScenarios = {
@@ -2643,6 +2680,7 @@ function getCurrentVocabulary() {
 // Fallback per parole libere digitate non presenti nel vocabolario
 function getCustomWordData(customWord) {
   const clean = customWord.trim();
+  const safeClean = escapeHtml(clean);
   return {
     word: clean,
     label: clean.toUpperCase(),
@@ -2650,11 +2688,11 @@ function getCustomWordData(customWord) {
     score: '0',
     totalScoreNum: 0,
     statusType: 'neutral',
-    verdictTitle: `🔍 PAROLA SCONOSCIUTA O A PROBABILITÀ ZERO (0 Punti)`,
-    ciboVote: { val: '0', pass: false, text: 'Nessuna attivazione nei pesi del neurone Cibo' },
-    emoVote: { val: '0', pass: false, text: 'Nessun vettore di risonanza per il Calore' },
+    verdictTitle: `🔍 PAROLA FUORI DAL VOCABOLARIO DELLA DEMO (0 Punti)`,
+    ciboVote: { val: '0', pass: false, text: 'Parola non presente nei pesi della demo' },
+    emoVote: { val: '0', pass: false, text: 'Nessuna valutazione pre-calcolata in questa demo' },
     gramVote: { val: '?', pass: false, text: 'Regola di accordo non calcolata' },
-    narrative: `La parola «${clean}» non genera sufficiente risonanza con i pesi sinaptici addestrati su questa frase. In ChatGPT, le parole con probabilità prossima allo zero vengono scartate ancor prima della generazione finale!`
+    narrative: `La parola «${safeClean}» non è inclusa nel vocabolario dimostrativo di questo scenario (un vero LLM conosce decine di migliaia di parole, ma qui simuliamo solo un insieme mirato di esempi). Prova una delle tessere colorate qui sopra per vedere i 3 giudici in azione!`
   };
 }
 
@@ -2690,7 +2728,7 @@ function initOrchestraScene() {
   oCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   oCamera.position.set(0, 0.9, 15.0);
 
-  oRenderer.setSize(w, h);
+  oRenderer.setSize(w, h, false);
   oRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(oRenderer.domElement);
 
@@ -2902,6 +2940,7 @@ function updateTargetSprite(text, colorHex) {
 
 function animateOrchestra() {
   requestAnimationFrame(animateOrchestra);
+  if (!isTabActive('tab-orchestra') || !oRenderer) return;
 
   oCurrentRotX += (oTargetRotX - oCurrentRotX) * 0.08;
   oCurrentRotY += (oTargetRotY - oCurrentRotY) * 0.08;
@@ -2909,7 +2948,7 @@ function animateOrchestra() {
   oGroup.rotation.y = oCurrentRotY;
 
   // Lieve pulsazione di vita per l'aura del target quando in standby
-  if (oTargetAura) {
+  if (oTargetAura && !prefersReducedMotionQuery.matches) {
     const time = Date.now() * 0.002;
     if (currentOrchestraCandKey === null) {
       oTargetAura.rotation.y = time * 0.3;
@@ -2981,7 +3020,9 @@ function clearOrchestraBeams() {
 // =========================================================================
 
 function setOrchestraStandby() {
+  clearTimeout(typeDebounceTimer);
   currentOrchestraCandKey = null;
+  currentOrchestraData = null;
   clearOrchestraBeams();
 
   // Aggiorna HUD 3D
@@ -3048,6 +3089,7 @@ function selectOrchestraCandidate(candKey, customData = null) {
 
   const vocab = getCurrentVocabulary();
   const data = customData || vocab[candKey] || getCustomWordData(candKey);
+  currentOrchestraData = data;
 
   // Aggiorna stato attivo chip
   document.querySelectorAll('.word-chip').forEach(c => {
@@ -3344,10 +3386,11 @@ function initTemperatureSlider() {
     if (badge) badge.textContent = statusText;
     if (hint) hint.textContent = hintText;
 
-    if (currentOrchestraCandKey) {
+    if (currentOrchestraCandKey || currentOrchestraData) {
       const vocab = getCurrentVocabulary();
-      if (vocab[currentOrchestraCandKey]) {
-        renderOrchestraVerdict(vocab[currentOrchestraCandKey]);
+      const targetData = (currentOrchestraCandKey && vocab[currentOrchestraCandKey]) || currentOrchestraData;
+      if (targetData) {
+        renderOrchestraVerdict(targetData);
       }
     }
   });
@@ -3394,6 +3437,7 @@ function setupWordBoxEvents() {
   // Digitazione in tempo reale nel campo di testo
   if (input) {
     input.addEventListener('input', () => {
+      clearTimeout(typeDebounceTimer);
       const rawVal = input.value;
       if (btnClear) btnClear.style.display = rawVal.length > 0 ? 'block' : 'none';
 
@@ -3810,6 +3854,13 @@ function initQuizModal() {
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) modal.style.display = 'none';
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.style.display !== 'none') {
+      modal.style.display = 'none';
+      btnOpen?.focus();
+    }
+  });
 }
 
 function renderQuizQuestion() {
@@ -3880,10 +3931,12 @@ function renderQuizQuestion() {
           </button>
         `;
 
-        document.getElementById('btn-quiz-next')?.addEventListener('click', () => {
+        const nextBtn = document.getElementById('btn-quiz-next');
+        nextBtn?.addEventListener('click', () => {
           quizCurrentIndex++;
           renderQuizQuestion();
         });
+        nextBtn?.scrollIntoView({ behavior: prefersReducedMotionQuery.matches ? 'auto' : 'smooth', block: 'nearest' });
       }
     });
   });
@@ -3956,7 +4009,7 @@ function onWindowResize() {
     if (w > 0 && h > 0) {
       nCamera.aspect = w / h;
       nCamera.updateProjectionMatrix();
-      nRenderer.setSize(w, h);
+      nRenderer.setSize(w, h, false);
     }
   }
   const c2 = document.getElementById('canvas-map-container');
@@ -3966,7 +4019,7 @@ function onWindowResize() {
     if (w > 0 && h > 0) {
       mapCamera.aspect = w / h;
       mapCamera.updateProjectionMatrix();
-      mapRenderer.setSize(w, h);
+      mapRenderer.setSize(w, h, false);
     }
   }
   const c3 = document.getElementById('canvas-training-container');
@@ -3976,7 +4029,7 @@ function onWindowResize() {
     if (w > 0 && h > 0) {
       tCamera.aspect = w / h;
       tCamera.updateProjectionMatrix();
-      tRenderer.setSize(w, h);
+      tRenderer.setSize(w, h, false);
     }
   }
   const c4 = document.getElementById('canvas-orchestra-container');
@@ -3986,7 +4039,7 @@ function onWindowResize() {
     if (w > 0 && h > 0) {
       oCamera.aspect = w / h;
       oCamera.updateProjectionMatrix();
-      oRenderer.setSize(w, h);
+      oRenderer.setSize(w, h, false);
     }
   }
 }
@@ -3998,16 +4051,15 @@ window.addEventListener('resize', onWindowResize);
 // =========================================================================
 
 function initGlossaryTips() {
-  document.querySelectorAll('.info-tip').forEach(tip => {
-    tip.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
+    const tip = e.target.closest('.info-tip');
+    if (tip) {
       e.stopPropagation();
       const wasActive = tip.classList.contains('active');
       document.querySelectorAll('.info-tip.active').forEach(t => t.classList.remove('active'));
       if (!wasActive) tip.classList.add('active');
-    });
-  });
-
-  document.addEventListener('click', () => {
+      return;
+    }
     document.querySelectorAll('.info-tip.active').forEach(t => t.classList.remove('active'));
   });
 }
