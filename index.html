@@ -250,180 +250,164 @@
           <div class="reality-screen" id="reality-screen" style="display: none;">
             <div class="reality-inner">
               <div class="reality-badge-header">
-                <span class="reality-live-tag">⚡ DATO REALE</span>
-                <span>Dietro le quinte di ChatGPT, Gemini e Claude: dalla metafora 3D alla verità tecnologica</span>
+                <span class="reality-live-tag">⚡ LA REALTÀ</span>
+                <span>La sfera 3D è una mappa semplificata. Ecco <strong>3 segreti reali</strong> su come funzionano davvero ChatGPT, Gemini e Claude:</span>
               </div>
 
               <div class="reality-cards-grid">
-                <!-- Sezione 1: Iper-spazio a 4096 Dimensioni -->
-                <div class="reality-card">
-                  <div class="reality-card-header">
-                    <span class="reality-card-tag">📐 Geometria del Significato</span>
+                <!-- Verità 1: La Pagella Numerica delle Parole (Embedding) -->
+                <article class="reality-card">
+                  <header class="reality-card-header">
+                    <span class="reality-card-tag">1 · Come l'IA legge le parole</span>
                     <h4>
-                      Dalle 3 Dimensioni (X, Y, Z) all'Iper-Spazio a 4.096D
-                      <span class="info-tip tip-down tip-left" tabindex="0">
+                      Ogni parola diventa una pagella di 4.096 voti
+                      <span class="info-tip tip-down tip-right" tabindex="0">
                         <span class="info-badge">?</span>
                         <span class="tip-popover">
-                          <span class="tip-header"><span>🌌 Iper-Spazio Semantico</span><span class="badge-tag">Geometria</span></span>
-                          <span class="tip-row"><strong>La metafora:</strong> Il nostro mondo ha solo 3 dimensioni; la matematica dell'IA crea migliaia di direzioni indipendenti.</span>
-                          <span class="tip-row"><strong>Nell'IA:</strong> Con 4.096 assi, una parola può avere connessioni simultanee con centinaia di contesti senza mai collidere.</span>
+                          <span class="tip-header"><span>🧬 Vettore di Embedding</span><span class="badge-tag">Coordinate</span></span>
+                          <span class="tip-row"><strong>La metafora:</strong> La "carta d'identità numerica" di una parola: trasforma il significato in numeri per il computer.</span>
+                          <span class="tip-row"><strong>Nell'IA reale:</strong> Una lista di oltre 4.000 numeri decimali tra -1 e +1. Parole simili hanno liste quasi uguali.</span>
                         </span>
                       </span>
                     </h4>
-                  </div>
+                  </header>
                   <p class="reality-desc">
-                    Nella nostra sfera 3D usiamo 3 coordinate per permetterti di vederla a schermo. Nella realtà, ogni parola è un
-                    <strong>vettore di 4.096 numeri decimali</strong>
-                    <span class="info-tip tip-down tip-left" tabindex="0">
-                      <span class="info-badge">?</span>
-                      <span class="tip-popover">
-                        <span class="tip-header"><span>🧬 Vettore di Embedding</span><span class="badge-tag">Coordinate</span></span>
-                        <span class="tip-row"><strong>La metafora:</strong> L'impronta digitale o codice a barre di una parola: traduce il significato umano in numeri per il silicio.</span>
-                        <span class="tip-row"><strong>Nell'IA:</strong> Una sequenza ordinata di numeri tra -1 e +1. Parole affini hanno vettori che puntano quasi nella stessa direzione.</span>
-                      </span>
-                    </span>:
+                    Un computer non capisce le lettere, ma solo i numeri. Nella realtà l'IA descrive ogni parola con <strong>4.096 punteggi da -1 a +1</strong> (chiamati <em>embedding</em>): più un voto è vicino a <strong>+1</strong>, più quella caratteristica è vera!
                   </p>
 
                   <div class="word-chips-selector">
-                    <span class="chips-title">Tocca una parola per vedere il suo vettore autentico:</span>
+                    <span class="chips-title">Tocca una parola e guarda come cambiano i suoi voti reali:</span>
                     <div class="chips-row">
-                      <button class="word-chip-btn active" data-word="pizza">Pizza 🍕</button>
-                      <button class="word-chip-btn" data-word="cane">Cane 🐶</button>
-                      <button class="word-chip-btn" data-word="computer">Computer 💻</button>
-                      <button class="word-chip-btn" data-word="musica">Musica 🎵</button>
+                      <button type="button" class="word-chip-btn active" data-word="pizza">Pizza 🍕</button>
+                      <button type="button" class="word-chip-btn" data-word="cane">Cane 🐶</button>
+                      <button type="button" class="word-chip-btn" data-word="computer">Computer 💻</button>
+                      <button type="button" class="word-chip-btn" data-word="musica">Musica 🎵</button>
                     </div>
                   </div>
 
-                  <div class="terminal-container">
-                    <div class="terminal-top">
-                      <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
-                      <span class="term-name" id="term-word-name">Vettore di Embedding Reale: Pizza 🍕</span>
+                  <div class="vector-visual-card">
+                    <div class="vector-visual-top">
+                      <strong id="term-word-name">📋 Pagella numerica: Pizza 🍕</strong>
+                      <span class="vector-scale-legend">← -1 (No) · 0 · +1 (Sì) →</span>
                     </div>
-                    <pre class="terminal-body" id="term-vector-content">
-Pizza = [
-  dim_0001: +0.8412  // Indice: Commestibile / Cibo
-  dim_0002: +0.6520  // Indice: Temperatura elevata / Forno
-  dim_0003: +0.4811  // Indice: Cultura italiana / Tradizione
-  dim_0004: -0.0120  // Indice: Elettronica / Circuiti
-  dim_0005: +0.7203  // Indice: Socialità / Sabato sera
-  dim_0006: -0.9210  // Indice: Geologia / Rocce
-  dim_0007: +0.3341  // Indice: Lievitazione / Farina
-  dim_0008: +0.1504  // Indice: Pomodoro / Salsa
-  ... e altre 4.088 coordinate matematiche!
-]</pre>
+                    <div class="vector-bars-list" id="vector-bars-list">
+                      <!-- Popolato dinamicamente da app.js -->
+                    </div>
+                    <div class="vector-more-note">
+                      <span>✨ ... più altri <strong>4.091 voti nascosti</strong> calcolati dall'IA!</span>
+                    </div>
+                    <details class="raw-vector-details">
+                      <summary>👀 Vedi i numeri grezzi come li legge il computer</summary>
+                      <pre class="terminal-body" id="term-vector-content"></pre>
+                    </details>
                   </div>
+
                   <div class="reality-tip-box">
-                    💡 <strong>Perché servono 4.096 assi?</strong> Con migliaia di dimensioni, la parola <em>Pizza</em> può essere contemporaneamente vicina a <em>Forno</em>, a <em>Napoli</em>, a <em>Lievito</em> e a <em>Festa</em> senza che queste direzioni si intralcino a vicenda!
+                    💡 <strong>Perché servono così tanti voti?</strong> Così l'IA capisce subito che <em>Pizza</em> e <em>Pasta</em> sono simili (hanno quasi gli stessi punteggi!) e può collegare <em>Pizza</em> a <em>Forno</em>, <em>Italia</em> e <em>Festa</em> nello stesso momento.
                   </div>
-                </div>
+                </article>
 
-                <!-- Sezione 2: Cervello Biologico vs Data Center -->
-                <div class="reality-card">
-                  <div class="reality-card-header">
-                    <span class="reality-card-tag">🖥️ Hardware & Fisica</span>
+                <!-- Verità 2: Cervello Umano vs Intelligenza Artificiale -->
+                <article class="reality-card">
+                  <header class="reality-card-header">
+                    <span class="reality-card-tag">2 · Nessun cervello vivo</span>
                     <h4>
-                      Nessun Neurone Vivente: Solo Silicio, Matrici e Watt
+                      Non pensa davvero: è un'enorme calcolatrice elettrica
                       <span class="info-tip tip-down tip-right" tabindex="0">
                         <span class="info-badge">?</span>
                         <span class="tip-popover">
-                          <span class="tip-header"><span>⚡ Chip TPU / GPU</span><span class="badge-tag">Hardware</span></span>
-                          <span class="tip-row"><strong>La metafora:</strong> Non un cervello biologico, ma una catena di montaggio con migliaia di micro-calcolatrici sincronizzate.</span>
-                          <span class="tip-row"><strong>Nell'IA:</strong> Processori specializzati (Tensor Processing Unit / GPU) progettati per eseguire trilioni di moltiplicazioni al secondo in parallelo.</span>
+                          <span class="tip-header"><span>⚡ Chip GPU / TPU</span><span class="badge-tag">Hardware</span></span>
+                          <span class="tip-row"><strong>La metafora:</strong> Una fabbrica con migliaia di micro-calcolatrici che lavorano tutte insieme.</span>
+                          <span class="tip-row"><strong>Nell'IA reale:</strong> I modelli girano su chip speciali che eseguono trilioni di moltiplicazioni di tabelle (matrici) al secondo.</span>
                         </span>
                       </span>
                     </h4>
-                  </div>
+                  </header>
                   <p class="reality-desc">
-                    L'IA non prova sentimenti né possiede una mente cosciente: è una gigantesca <strong>fabbrica di calcolo algebrico</strong> alloggiata in server farm di centinaia di metri quadrati.
+                    L'IA non ha coscienza né prova emozioni. Vive in grandi edifici pieni di server (<strong>Data Center</strong>) con microchip velocissimi che fanno una sola cosa: <strong>moltiplicare e sommare numeri</strong>.
                   </p>
 
-                  <div class="hardware-comp-grid">
-                    <div class="comp-box bio-box">
-                      <h5>🧠 Cervello Umano (Biologia)</h5>
-                      <ul>
-                        <li><strong>86 Miliardi</strong> di cellule viventi</li>
-                        <li><strong>Segnali:</strong> Chimica (dopamina, sinapsi)</li>
-                        <li><strong>Consumo:</strong> ~20 Watt (una lampadina LED)</li>
-                        <li><strong>Apprendimento:</strong> Esperienza reale, corpo, sonno</li>
-                      </ul>
+                  <div class="reality-compare-table" role="table" aria-label="Confronto tra cervello umano e intelligenza artificiale">
+                    <div class="compare-row compare-head" role="row">
+                      <span class="compare-aspect" role="columnheader">Confronto</span>
+                      <span class="compare-bio" role="columnheader">🧠 Cervello Umano</span>
+                      <span class="compare-ai" role="columnheader">⚡ IA (Silicio)</span>
                     </div>
-
-                    <div class="comp-box silicon-box">
-                      <h5>⚡ Intelligenza Artificiale (Silicio)</h5>
-                      <ul>
-                        <li><strong>Centinaia di Miliardi</strong> di pesi decimali</li>
-                        <li><strong>Segnali:</strong> Elettricità su chip TPU / GPU</li>
-                        <li><strong>Consumo:</strong> Megawatt (intere centrali elettriche)</li>
-                        <li>
-                          <strong>Apprendimento:</strong> Moltiplicazioni di matrici
-                          <span class="info-tip tip-down tip-right" tabindex="0">
-                            <span class="info-badge">?</span>
-                            <span class="tip-popover">
-                              <span class="tip-header"><span>🔢 Moltiplicazione di Matrici</span><span class="badge-tag">Algebra</span></span>
-                              <span class="tip-row"><strong>La metafora:</strong> Tabelle giganti simili a fogli Excel a miliardi di celle che si incrociano a velocità folle.</span>
-                              <span class="tip-row"><strong>Nell'IA:</strong> È l'unica vera operazione matematica che l'IA compie: moltiplicare e sommare tabelle numeriche (W · x + b) per calcolare la parola successiva.</span>
-                            </span>
-                          </span>
-                        </li>
-                      </ul>
+                    <div class="compare-row" role="row">
+                      <span class="compare-aspect" role="cell">Di cosa è fatto</span>
+                      <span class="compare-bio" role="cell"><strong>86 miliardi</strong> di cellule vive</span>
+                      <span class="compare-ai" role="cell">Microchip con <strong>miliardi di numeri</strong> (pesi)</span>
+                    </div>
+                    <div class="compare-row" role="row">
+                      <span class="compare-aspect" role="cell">Segnali</span>
+                      <span class="compare-bio" role="cell">Impulsi chimici tra sinapsi</span>
+                      <span class="compare-ai" role="cell">Elettricità su chip GPU / TPU</span>
+                    </div>
+                    <div class="compare-row" role="row">
+                      <span class="compare-aspect" role="cell">Energia usata</span>
+                      <span class="compare-bio" role="cell"><strong>~20 Watt</strong> (1 lampadina LED)</span>
+                      <span class="compare-ai" role="cell"><strong>Megawatt</strong> (come una piccola città!)</span>
+                    </div>
+                    <div class="compare-row" role="row">
+                      <span class="compare-aspect" role="cell">Come impara</span>
+                      <span class="compare-bio" role="cell">Esperienze reali, sensi e sonno</span>
+                      <span class="compare-ai" role="cell">Calcoli su enormi tabelle (<em>matrici</em>)</span>
                     </div>
                   </div>
 
                   <div class="reality-tip-box">
-                    💡 <strong>La realtà scientifica:</strong> I nostri "neuroni artificiali" sono semplici operazioni matematiche (Ingresso × Peso). L'IA è straordinaria nel trovare schemi statistici, ma non sa cosa sia il sapore della pizza né l'affetto di un cane.
+                    💡 <strong>La verità scientifica:</strong> Un "neurone artificiale" è solo un'operazione matematica (<em>numero × peso</em>). L'IA sa descrivere benissimo la pizza, ma non ne ha mai provato il sapore!
                   </div>
-                </div>
+                </article>
 
-                <!-- Sezione 3: Significato Dinamico col Contesto (Self-Attention) -->
-                <div class="reality-card card-full">
-                  <div class="reality-card-header">
-                    <span class="reality-card-tag">🔀 Il Cuore dei Transformer</span>
+                <!-- Verità 3: Significato Dinamico col Contesto (Self-Attention) -->
+                <article class="reality-card card-full">
+                  <header class="reality-card-header">
+                    <span class="reality-card-tag">3 · Il trucco del contesto (Self-Attention)</span>
                     <h4>
-                      Il Significato è Fluido: Come si sposta la parola "BANCA"
+                      Le parole cambiano significato leggendo la frase!
                       <span class="info-tip tip-down tip-right" tabindex="0">
                         <span class="info-badge">?</span>
                         <span class="tip-popover">
-                          <span class="tip-header"><span>🔦 Meccanismo di Attenzione</span><span class="badge-tag">Self-Attention</span></span>
-                          <span class="tip-row"><strong>La metafora:</strong> Come fari teatrali che illuminano simultaneamente le parole collegate sul palco della frase.</span>
-                          <span class="tip-row"><strong>Nell'IA:</strong> L'invenzione dei Transformer (2017): permette a una parola ambigua di farsi trascinare verso il significato giusto dal contesto.</span>
+                          <span class="tip-header"><span>🔦 Self-Attention</span><span class="badge-tag">Transformer</span></span>
+                          <span class="tip-row"><strong>La metafora:</strong> Come fari teatrali che illuminano le parole-indizio nella frase per risolvere ogni dubbio.</span>
+                          <span class="tip-row"><strong>Nell'IA reale:</strong> È l'invenzione dei Transformer (2017): permette a una parola ambigua di cambiare coordinate in base al contesto.</span>
                         </span>
                       </span>
                     </h4>
-                  </div>
+                  </header>
                   <p class="reality-desc">
-                    Nella sfera 3D i punti sono fermi per chiarezza didattica. Nella vera architettura Transformer, <strong>le parole si muovono e cambiano posizione nello spazio in base al resto della frase</strong> (Meccanismo di <em>Self-Attention</em>):
+                    Nella sfera 3D i punti sono fermi, ma nei veri modelli <strong>Transformer</strong> le parole si spostano in base alle parole vicine. Tocca una frase per vedere come l'IA capisce la parola <strong>"banca"</strong>:
                   </p>
 
                   <div class="attention-interactive">
                     <div class="attention-triggers">
-                      <button class="att-btn active" data-context="finance">
-                        <span>Frase 1:</span> «Ho versato un assegno in <strong>banca</strong>»
+                      <button type="button" class="att-btn active" data-context="finance">
+                        <span>🏦 Frase 1:</span> «Ho versato un assegno in <strong>banca</strong>»
                       </button>
-                      <button class="att-btn" data-context="river">
-                        <span>Frase 2:</span> «Pesco seduto sulla <strong>banca</strong> del fiume»
+                      <button type="button" class="att-btn" data-context="river">
+                        <span>🏞️ Frase 2:</span> «Pesco seduto sulla <strong>banca</strong> del fiume»
                       </button>
                     </div>
 
                     <div class="attention-result-box" id="attention-result-box">
-                      <div class="result-row">
-                        <span class="res-lbl">Parola analizzata:</span>
-                        <strong class="res-word">"banca"</strong>
+                      <div class="attention-spotlight" id="attention-spotlight-sentence">
+                        « Ho <mark class="att-clue">versato</mark> un <mark class="att-clue">assegno</mark> in <mark class="att-focus">banca</mark> »
                       </div>
                       <div class="result-row">
-                        <span class="res-lbl">Rotta semantica calcolata:</span>
-                        <strong class="res-vector-route" id="res-vector-route">🪙 Settore Finanziario (Denaro, Cassaforte, Economia)</strong>
-                      </div>
-                      <div class="result-row">
-                        <span class="res-lbl">Connessioni d'attenzione attivate nella frase:</span>
+                        <span class="res-lbl">🔦 Indizi illuminati dall'IA:</span>
                         <div class="res-tags" id="res-tags">
-                          <span class="r-tag">Assegno 📑</span>
-                          <span class="r-tag">Versare 💶</span>
-                          <span class="r-tag">Conto 🏦</span>
+                          <span class="r-tag">versato 💶</span>
+                          <span class="r-tag">assegno 📑</span>
                         </div>
+                      </div>
+                      <div class="result-row">
+                        <span class="res-lbl">🧭 Significato scelto:</span>
+                        <strong class="res-vector-route" id="res-vector-route">🪙 Soldi & Finanza — l'istituto dove si depositano i risparmi</strong>
                       </div>
                     </div>
                   </div>
-                </div>
+                </article>
               </div>
             </div>
           </div>
@@ -497,81 +481,224 @@ Pizza = [
     <main class="tab-content" id="tab-learning">
       <div class="card card-learning">
         <h2>
-          Come impara il neurone? (L'Esercizio del Testo Bucato)
+          Come si allena un'IA? Il Ruolo Fondamentale degli Esseri Umani
           <span class="info-tip" tabindex="0">
             <span class="info-badge">?</span>
             <span class="tip-popover">
-              <span class="tip-header"><span>🎯 Correzione dell'Errore</span><span class="badge-tag">Backpropagation</span></span>
-              <span class="tip-row"><strong>La metafora:</strong> Il gioco "fuochino-fuocherello": il neurone parte alla cieca e riceve correzioni fino al bersaglio.</span>
-              <span class="tip-row"><strong>Nell'IA:</strong> L'algoritmo misura l'errore e ruota l'antenna correggendo i pesi matematici delle connessioni.</span>
+              <span class="tip-header"><span>🎯 Addestramento & RLHF</span><span class="badge-tag">Umani + IA</span></span>
+              <span class="tip-row"><strong>La metafora:</strong> L'IA non nasce intelligente: è come uno studente che studia libri scritti dagli umani e viene corretto da veri insegnanti.</span>
+              <span class="tip-row"><strong>Nell'IA reale:</strong> Si combina il pre-addestramento automatico sui testi (Backpropagation) con il lavoro di migliaia di valutatori umani (Fine-Tuning e RLHF).</span>
             </span>
           </span>
         </h2>
         <p class="lead-text">
-          L'addestramento non è magia: l'antenna del neurone parte disorientata nello spazio 3D e prova a completare una frase. Ad ogni errore viene corretta, passando da una parola assurda fino alla parola perfetta!
+          L'Intelligenza Artificiale non impara "da sola per magia": <strong>dietro ogni IA ci sono migliaia di esseri umani</strong> che scelgono i testi, scrivono esempi corretti, danno i voti alle risposte e la mettono alla prova sulla sicurezza.
         </p>
 
-        <!-- Selettore della Frase da Addestrare -->
-        <div class="story-selector-container">
-          <span class="story-label">📚 Scegli l'Avventura da Addestrare:</span>
-          <div class="story-pills">
-            <button class="story-btn active" data-story="pasta">🍝 1. A Tavola con la Pasta</button>
-            <button class="story-btn" data-story="dragon">🐉 2. La Sfida del Drago</button>
-            <button class="story-btn" data-story="space">🔴 3. Destinazione Marte</button>
+        <!-- SEZIONE 1: COSA FANNO GLI ESSERI UMANI IN CONCRETO -->
+        <section class="human-roles-section" aria-labelledby="human-roles-heading">
+          <div class="section-kicker-row">
+            <span class="section-pill">👩‍🏫 Dietro le quinte</span>
+            <h3 id="human-roles-heading">Cosa fanno gli esseri umani in concreto (le 4 tappe reali)</h3>
           </div>
-        </div>
 
-        <!-- Display del Testo Bucato Dinamico -->
-        <div class="cloze-sentence-card">
-          <span class="cloze-label">Frase da completare:</span>
-          <div class="cloze-display" id="cloze-display">
-            « Oggi a pranzo ho mangiato un gustoso piatto di <span class="cloze-blank" id="cloze-slot">... ?</span> »
+          <ol class="human-roles-grid">
+            <li class="human-role-card">
+              <div class="role-card-top">
+                <span class="role-step-badge step-1">Tappa 1</span>
+                <span class="role-emoji" aria-hidden="true">📚</span>
+              </div>
+              <h4>Scelgono e puliscono i testi</h4>
+              <p class="role-human-action">
+                <strong>Cosa fanno gli umani:</strong> Raccolgono libri, enciclopedie e articoli scritti da persone e <em>eliminano la spazzatura</em> (siti falsi, insulti, testi pieni di errori).
+              </p>
+              <p class="role-ai-effect">
+                <span>🤖 Effetto sull'IA:</span> Ha materiale buono su cui fare miliardi di esercizi di "testo bucato".
+              </p>
+            </li>
+
+            <li class="human-role-card">
+              <div class="role-card-top">
+                <span class="role-step-badge step-2">Tappa 2</span>
+                <span class="role-emoji" aria-hidden="true">✍️</span>
+              </div>
+              <h4>Scrivono "Risposte Modello"</h4>
+              <p class="role-human-action">
+                <strong>Cosa fanno gli umani:</strong> Insegnanti, scienziati e redattori scrivono <em>migliaia di domande e risposte perfette</em>, come un quaderno di esercizi svolti.
+              </p>
+              <p class="role-ai-effect">
+                <span>🤖 Effetto sull'IA:</span> Impara a fare l'assistente educato e chiaro, non solo a continuare frasi a caso.
+              </p>
+            </li>
+
+            <li class="human-role-card">
+              <div class="role-card-top">
+                <span class="role-step-badge step-3">Tappa 3</span>
+                <span class="role-emoji" aria-hidden="true">👍</span>
+              </div>
+              <h4>Fanno da Giudici (RLHF)</h4>
+              <p class="role-human-action">
+                <strong>Cosa fanno gli umani:</strong> L'IA scrive 2 risposte diverse alla stessa domanda; i valutatori umani le leggono e <em>votano la migliore</em> (più vera, chiara e gentile).
+              </p>
+              <p class="role-ai-effect">
+                <span>🤖 Effetto sull'IA:</span> Riceve un "premio" matematico e impara i gusti e i valori delle persone.
+              </p>
+            </li>
+
+            <li class="human-role-card">
+              <div class="role-card-top">
+                <span class="role-step-badge step-4">Tappa 4</span>
+                <span class="role-emoji" aria-hidden="true">🛡️</span>
+              </div>
+              <h4>Testano i trabocchetti (Sicurezza)</h4>
+              <p class="role-human-action">
+                <strong>Cosa fanno gli umani:</strong> Squadre di esperti (<em>Red Team</em>) provano apposta a fare domande ingannevoli o pericolose per scovare errori e bugie prima del lancio.
+              </p>
+              <p class="role-ai-effect">
+                <span>🤖 Effetto sull'IA:</span> Impara a dire "non lo so" invece di inventare bugie e a rifiutare richieste dannose.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- SEZIONE 2: LABORATORIO 1 — IL TESTO BUCATO 3D (TAPPA 1 IN AZIONE) -->
+        <section class="training-lab-section" aria-labelledby="lab-cloze-heading">
+          <div class="section-kicker-row">
+            <span class="section-pill pill-cyan">🧪 Laboratorio 1 · Tappa 1</span>
+            <h3 id="lab-cloze-heading">L'Esercizio del Testo Bucato: l'IA studia le frasi scritte dagli umani</h3>
           </div>
-        </div>
+          <p class="lab-intro">
+            Qui vedi come funziona il primo allenamento: prendiamo una <strong>frase reale scritta da un essere umano</strong>, copriamo l'ultima parola e chiediamo all'IA di indovinarla. Confrontando il tentativo con la parola umana originale, il computer misura l'errore e ruota l'antenna del neurone!
+          </p>
 
-        <div class="training-simulation-grid">
-          <div class="sim-viewport" id="canvas-training-container"></div>
-          
-          <div class="sim-controls">
-            <h3>I 3 Passi dell'Apprendimento</h3>
+          <!-- Selettore della Frase da Addestrare -->
+          <div class="story-selector-container">
+            <span class="story-label">📚 Scegli una frase del libro umano da usare per l'allenamento:</span>
+            <div class="story-pills">
+              <button type="button" class="story-btn active" data-story="pasta">🍝 1. A Tavola con la Pasta</button>
+              <button type="button" class="story-btn" data-story="dragon">🐉 2. La Sfida del Drago</button>
+              <button type="button" class="story-btn" data-story="space">🔴 3. Destinazione Marte</button>
+            </div>
+          </div>
+
+          <!-- Display del Testo Bucato Dinamico -->
+          <div class="cloze-sentence-card">
+            <div class="cloze-top-bar">
+              <span class="cloze-label">📖 Frase presa da un testo umano (parola nascosta all'IA):</span>
+              <span class="training-error-badge err-high" id="training-error-badge">Errore matematico: 100%</span>
+            </div>
+            <div class="cloze-display" id="cloze-display">
+              « Oggi a pranzo ho mangiato un gustoso piatto di <span class="cloze-blank" id="cloze-slot">... ?</span> »
+            </div>
+            <div class="error-meter-wrap">
+              <span class="error-meter-lbl">Distanza dalla risposta umana originale:</span>
+              <div class="error-meter-track" aria-hidden="true">
+                <div class="error-meter-fill" id="training-error-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="training-simulation-grid">
+            <div class="sim-viewport" id="canvas-training-container"></div>
             
-            <div class="training-steps-list">
-              <div class="train-step-item active" id="step-ui-1">
-                <span class="step-bullet red">1</span>
-                <div>
-                  <strong id="step-1-title">🔴 Inizio: Scelta Fuori Tema</strong>
-                  <p id="step-1-desc">L'antenna punta su <em>"Galassia 🌌"</em> (Zero senso col cibo! Errore totale).</p>
+            <div class="sim-controls">
+              <h4>I 3 Passi della Correzione Automatica</h4>
+              
+              <div class="training-steps-list">
+                <div class="train-step-item active" id="step-ui-1">
+                  <span class="step-bullet red">1</span>
+                  <div>
+                    <strong id="step-1-title">🔴 Inizio: Scelta Fuori Tema</strong>
+                    <p id="step-1-desc">L'antenna punta su <em>"Galassia 🌌"</em> (Zero senso col cibo! Errore totale).</p>
+                  </div>
+                </div>
+
+                <div class="train-step-item" id="step-ui-2">
+                  <span class="step-bullet yellow">2</span>
+                  <div>
+                    <strong id="step-2-title">🟡 Correzione: Scelta Astratta</strong>
+                    <p id="step-2-desc">L'antenna ruota su <em>"Pietanze 🍲"</em> (È cibo, ma nessuno dice "un piatto di pietanze"!).</p>
+                  </div>
+                </div>
+
+                <div class="train-step-item" id="step-ui-3">
+                  <span class="step-bullet green">3</span>
+                  <div>
+                    <strong id="step-3-title">🟢 Bersaglio: Scelta Naturale</strong>
+                    <p id="step-3-desc">L'antenna si aggancia su <em>"Spaghetti 🍝"</em> (Preciso, appetitoso e naturale al 100%).</p>
+                  </div>
                 </div>
               </div>
 
-              <div class="train-step-item" id="step-ui-2">
-                <span class="step-bullet yellow">2</span>
-                <div>
-                  <strong id="step-2-title">🟡 Correzione: Scelta Astratta</strong>
-                  <p id="step-2-desc">L'antenna ruota su <em>"Pietanze 🍲"</em> (È cibo, ma nessuno dice "un piatto di pietanze"!).</p>
-                </div>
+              <div class="sim-buttons">
+                <button type="button" class="btn-train" id="btn-train-single">Passo Successivo di Correzione ➔</button>
+                <button type="button" class="btn-train-auto" id="btn-train-full">Mostra Tutto il Percorso 🎯</button>
+                <button type="button" class="btn-train-reset" id="btn-train-reset">Ricomincia da Capo</button>
               </div>
 
-              <div class="train-step-item" id="step-ui-3">
-                <span class="step-bullet green">3</span>
-                <div>
-                  <strong id="step-3-title">🟢 Bersaglio: Scelta Naturale</strong>
-                  <p id="step-3-desc">L'antenna si aggancia su <em>"Spaghetti 🍝"</em> (Preciso, appetitoso e naturale al 100%).</p>
-                </div>
+              <div class="training-log" id="training-log" aria-live="polite">
+                Premi un pulsante per iniziare l'addestramento della frase!
               </div>
-            </div>
-
-            <div class="sim-buttons">
-              <button class="btn-train" id="btn-train-single">Passo Successivo di Correzione ➔</button>
-              <button class="btn-train-auto" id="btn-train-full">Mostra Tutto il Percorso 🎯</button>
-              <button class="btn-train-reset" id="btn-train-reset">Ricomincia da Capo</button>
-            </div>
-
-            <div class="training-log" id="training-log">
-              Premi un pulsante per iniziare l'addestramento della frase!
             </div>
           </div>
-        </div>
+        </section>
+
+        <!-- SEZIONE 3: LABORATORIO 2 — FAI TU L'ALLENATORE UMANO (RLHF) -->
+        <section class="rlhf-lab-section" aria-labelledby="lab-rlhf-heading">
+          <div class="section-kicker-row">
+            <span class="section-pill pill-purple">👨‍🏫 Laboratorio 2 · Tappe 3 & 4</span>
+            <h3 id="lab-rlhf-heading">Ora tocca a TE fare l'Allenatore Umano! (Simulatore RLHF)</h3>
+          </div>
+          <p class="lab-intro">
+            Ecco il lavoro concreto dei valutatori umani: l'IA ha preparato <strong>2 risposte diverse</strong> alla stessa domanda. Leggile entrambe e <strong>vota quale vuoi premiare</strong>: il tuo voto insegnerà all'IA come comportarsi con tutti gli altri utenti!
+          </p>
+
+          <!-- Barra di progresso dell'allenatore -->
+          <div class="rlhf-scoreboard">
+            <div class="rlhf-mission-tabs" role="group" aria-label="Missioni di allenamento umano">
+              <button type="button" class="rlhf-tab-btn active" data-mission="clarity" aria-pressed="true">1. ☀️ Chiarezza</button>
+              <button type="button" class="rlhf-tab-btn" data-mission="honesty" aria-pressed="false">2. 🦕 Niente Bugie</button>
+              <button type="button" class="rlhf-tab-btn" data-mission="safety" aria-pressed="false">3. 🛡️ Sicurezza</button>
+            </div>
+            <div class="rlhf-progress-pill" id="rlhf-progress-pill">
+              🏅 Missioni completate: <strong id="rlhf-score-count">0 / 3</strong>
+            </div>
+          </div>
+
+          <!-- Domanda dell'utente -->
+          <div class="rlhf-prompt-card">
+            <span class="rlhf-prompt-tag" id="rlhf-mission-tag">☀️ Missione 1 · Insegna la Chiarezza</span>
+            <p class="rlhf-question" id="rlhf-question">« Spiegami in modo semplice cos'è la fotosintesi! »</p>
+          </div>
+
+          <!-- Le 2 risposte dell'IA a confronto -->
+          <div class="rlhf-choices-grid" id="rlhf-choices-grid">
+            <article class="rlhf-option-card" id="rlhf-card-a">
+              <div class="rlhf-option-head">
+                <span class="rlhf-opt-badge">🤖 Risposta A dell'IA</span>
+              </div>
+              <p class="rlhf-option-text" id="rlhf-text-a"></p>
+              <button type="button" class="rlhf-vote-btn" id="btn-rlhf-vote-a" data-choice="a">
+                👍 Premia Risposta A (+1)
+              </button>
+            </article>
+
+            <article class="rlhf-option-card" id="rlhf-card-b">
+              <div class="rlhf-option-head">
+                <span class="rlhf-opt-badge">🤖 Risposta B dell'IA</span>
+              </div>
+              <p class="rlhf-option-text" id="rlhf-text-b"></p>
+              <button type="button" class="rlhf-vote-btn" id="btn-rlhf-vote-b" data-choice="b">
+                👍 Premia Risposta B (+1)
+              </button>
+            </article>
+          </div>
+
+          <!-- Feedback immediato sull'effetto del voto umano -->
+          <div class="rlhf-feedback-box" id="rlhf-feedback-box" aria-live="polite">
+            👆 <strong>Scegli la risposta migliore</strong> cliccando uno dei due pulsanti qui sopra per inviare il tuo voto all'IA!
+          </div>
+        </section>
       </div>
     </main>
 

@@ -1408,74 +1408,127 @@ function activateSecretRoute(routeKey) {
 const EMBEDDING_REALITY_VECTORS = {
   pizza: {
     name: 'Pizza 🍕',
-    content: `Pizza = [
-  dim_0001: +0.8412  // Indice: Commestibile / Cibo
-  dim_0002: +0.6520  // Indice: Temperatura elevata / Forno
-  dim_0003: +0.4811  // Indice: Cultura italiana / Tradizione
-  dim_0004: -0.0120  // Indice: Elettronica / Circuiti
-  dim_0005: +0.7203  // Indice: Socialità / Sabato sera
-  dim_0006: -0.9210  // Indice: Geologia / Rocce
-  dim_0007: +0.3341  // Indice: Lievitazione / Farina
-  dim_0008: +0.1504  // Indice: Pomodoro / Salsa
-  ... e altre 4.088 coordinate matematiche!
+    bars: [
+      { label: '🍽️ Si mangia (Cibo)', val: 0.92, hint: 'Sì, moltissimo!' },
+      { label: '🐾 È vivo / respira (Natura)', val: -0.78, hint: 'No' },
+      { label: '⚡ Elettronica / Tecnologia', val: -0.91, hint: 'Per nulla' },
+      { label: '🎭 Arte, Festa & Emozioni', val: 0.68, hint: 'Molto' },
+      { label: '🏠 Vita di casa / Quotidiano', val: 0.74, hint: 'Molto' }
+    ],
+    raw: `Pizza = [
+  dim_0001: +0.92  // Si mangia (Cibo)
+  dim_0002: -0.78  // È vivo / respira (Natura)
+  dim_0003: -0.91  // Elettronica / Tecnologia
+  dim_0004: +0.68  // Arte, Festa & Emozioni
+  dim_0005: +0.74  // Vita di casa / Quotidiano
+  ... + altri 4.091 numeri reali tra -1 e +1
 ]`
   },
   cane: {
     name: 'Cane 🐶',
-    content: `Cane = [
-  dim_0001: +0.9125  // Indice: Essere vivente / Zoologia
-  dim_0002: +0.8540  // Indice: Animale domestico / Fedeltà
-  dim_0003: +0.7310  // Indice: Mammifero a 4 zampe
-  dim_0004: -0.8402  // Indice: Elettronica / Circuiti
-  dim_0005: +0.6120  // Indice: Affetto familiare / Gioco
-  dim_0006: -0.7301  // Indice: Geometria astratta
-  dim_0007: +0.5821  // Indice: Istinto / Olfatto acuto
-  dim_0008: +0.4200  // Indice: Ciotola / Nutrizione animale
-  ... e altre 4.088 coordinate matematiche!
+    bars: [
+      { label: '🍽️ Si mangia (Cibo)', val: -0.85, hint: 'No!' },
+      { label: '🐾 È vivo / respira (Natura)', val: 0.96, hint: 'Sì, al 100%!' },
+      { label: '⚡ Elettronica / Tecnologia', val: -0.89, hint: 'Per nulla' },
+      { label: '🎭 Arte, Festa & Emozioni', val: 0.84, hint: 'Tantissimo affetto' },
+      { label: '🏠 Vita di casa / Quotidiano', val: 0.88, hint: 'Molto' }
+    ],
+    raw: `Cane = [
+  dim_0001: -0.85  // Si mangia (Cibo)
+  dim_0002: +0.96  // È vivo / respira (Natura)
+  dim_0003: -0.89  // Elettronica / Tecnologia
+  dim_0004: +0.84  // Arte, Festa & Emozioni
+  dim_0005: +0.88  // Vita di casa / Quotidiano
+  ... + altri 4.091 numeri reali tra -1 e +1
 ]`
   },
   computer: {
     name: 'Computer 💻',
-    content: `Computer = [
-  dim_0001: -0.9510  // Indice: Essere vivente / Biologia
-  dim_0002: +0.9840  // Indice: Elettronica / Microchip
-  dim_0003: +0.9120  // Indice: Calcolo aritmetico / Logica
-  dim_0004: +0.8412  // Indice: Schermo / Tastiera / Software
-  dim_0005: -0.7840  // Indice: Gusto / Commestibile
-  dim_0006: +0.7250  // Indice: Internet / Reti digitali
-  dim_0007: +0.6914  // Indice: Intelligenza Artificiale
-  dim_0008: -0.8120  // Indice: Bosco / Alberi naturali
-  ... e altre 4.088 coordinate matematiche!
+    bars: [
+      { label: '🍽️ Si mangia (Cibo)', val: -0.95, hint: 'Per nulla' },
+      { label: '🐾 È vivo / respira (Natura)', val: -0.98, hint: 'Per nulla' },
+      { label: '⚡ Elettronica / Tecnologia', val: 0.98, hint: 'Sì, al massimo!' },
+      { label: '🎭 Arte, Festa & Emozioni', val: -0.25, hint: 'Poco' },
+      { label: '🏠 Vita di casa / Quotidiano', val: 0.82, hint: 'Molto' }
+    ],
+    raw: `Computer = [
+  dim_0001: -0.95  // Si mangia (Cibo)
+  dim_0002: -0.98  // È vivo / respira (Natura)
+  dim_0003: +0.98  // Elettronica / Tecnologia
+  dim_0004: -0.25  // Arte, Festa & Emozioni
+  dim_0005: +0.82  // Vita di casa / Quotidiano
+  ... + altri 4.091 numeri reali tra -1 e +1
 ]`
   },
   musica: {
     name: 'Musica 🎵',
-    content: `Musica = [
-  dim_0001: +0.9420  // Indice: Arte / Creatività umana
-  dim_0002: +0.8841  // Indice: Onde sonore / Udito
-  dim_0003: +0.8120  // Indice: Emozione / Sensibilità
-  dim_0004: +0.6725  // Indice: Strumenti (pianoforte, chitarra)
-  dim_0005: -0.6510  // Indice: Gusto / Cibo
-  dim_0006: +0.5910  // Indice: Teatro / Spettacolo
-  dim_0007: +0.4520  // Indice: Matematica armonica / Ritmo
-  dim_0008: -0.7810  // Indice: Geologia minerale
-  ... e altre 4.088 coordinate matematiche!
+    bars: [
+      { label: '🍽️ Si mangia (Cibo)', val: -0.88, hint: 'No' },
+      { label: '🐾 È vivo / respira (Natura)', val: -0.40, hint: 'No' },
+      { label: '⚡ Elettronica / Tecnologia', val: 0.42, hint: 'Un po\' (digitale)' },
+      { label: '🎭 Arte, Festa & Emozioni', val: 0.95, hint: 'Sì, moltissimo!' },
+      { label: '🏠 Vita di casa / Quotidiano', val: 0.79, hint: 'Molto' }
+    ],
+    raw: `Musica = [
+  dim_0001: -0.88  // Si mangia (Cibo)
+  dim_0002: -0.40  // È vivo / respira (Natura)
+  dim_0003: +0.42  // Elettronica / Tecnologia
+  dim_0004: +0.95  // Arte, Festa & Emozioni
+  dim_0005: +0.79  // Vita di casa / Quotidiano
+  ... + altri 4.091 numeri reali tra -1 e +1
 ]`
   }
 };
 
 const ATTENTION_CONTEXTS = {
   finance: {
-    route: '🪙 Settore Finanziario (Denaro, Cassaforte, Economia)',
-    tags: ['Assegno 📑', 'Versare 💶', 'Conto Corrente 💳', 'Filiale 🏛️']
+    spotlight: '« Ho <mark class="att-clue">versato</mark> un <mark class="att-clue">assegno</mark> in <mark class="att-focus">banca</mark> »',
+    route: '🪙 Soldi & Finanza — l\'istituto dove si depositano i risparmi',
+    tags: ['versato 💶', 'assegno 📑']
   },
   river: {
-    route: '🌿 Ambiente Naturale (Fiume, Argine, Pesca, Acqua)',
-    tags: ['Fiume 🏞️', 'Pesco 🎣', 'Seduto 🪑', 'Argine / Riva 🌿']
+    spotlight: '« <mark class="att-clue">Pesco</mark> <mark class="att-clue">seduto</mark> sulla <mark class="att-focus">banca</mark> del <mark class="att-clue">fiume</mark> »',
+    route: '🌿 Natura & Fiume — la riva o sponda erbosa dove ci si siede',
+    tags: ['pesco 🎣', 'seduto 🪑', 'fiume 🏞️']
   }
 };
 
 let realityScreenInitialized = false;
+
+function renderRealityWord(wKey) {
+  const data = EMBEDDING_REALITY_VECTORS[wKey];
+  if (!data) return;
+
+  const titleEl = document.getElementById('term-word-name');
+  const barsEl = document.getElementById('vector-bars-list');
+  const codeEl = document.getElementById('term-vector-content');
+
+  if (titleEl) titleEl.textContent = `📋 Pagella numerica: ${data.name}`;
+  if (codeEl) codeEl.textContent = data.raw;
+
+  if (barsEl) {
+    barsEl.innerHTML = data.bars.map(item => {
+      const isPos = item.val >= 0;
+      const pct = Math.min(50, Math.round(Math.abs(item.val) * 50));
+      const signed = `${isPos ? '+' : ''}${item.val.toFixed(2)}`;
+      const fillStyle = isPos
+        ? `left: 50%; width: ${pct}%;`
+        : `left: ${50 - pct}%; width: ${pct}%;`;
+      return `
+        <div class="vbar-row">
+          <div class="vbar-head">
+            <span class="vbar-label">${item.label}</span>
+            <span class="vbar-score ${isPos ? 'pos' : 'neg'}">${signed} <small>· ${item.hint}</small></span>
+          </div>
+          <div class="vbar-track" aria-hidden="true">
+            <span class="vbar-zero"></span>
+            <span class="vbar-fill ${isPos ? 'pos' : 'neg'}" style="${fillStyle}"></span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
 
 function initRealityScreen() {
   if (realityScreenInitialized) return;
@@ -1488,6 +1541,9 @@ function initRealityScreen() {
 
   if (!btn3D || !btnReality || !realityScreen) return;
   realityScreenInitialized = true;
+
+  // Popola subito la pagella iniziale (Pizza)
+  renderRealityWord('pizza');
 
   // Toggle Modalità Sfera 3D <-> Realtà
   btn3D.addEventListener('click', () => {
@@ -1507,6 +1563,7 @@ function initRealityScreen() {
     if (mapHudOverlay) mapHudOverlay.style.display = 'none';
     if (mapZoomControls) mapZoomControls.style.display = 'none';
     realityScreen.style.display = 'flex';
+    realityScreen.scrollTop = 0;
   });
 
   // Selettore Chip Vettori
@@ -1514,14 +1571,7 @@ function initRealityScreen() {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.word-chip-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const wKey = btn.dataset.word;
-      const data = EMBEDDING_REALITY_VECTORS[wKey];
-      if (data) {
-        const titleEl = document.getElementById('term-word-name');
-        const codeEl = document.getElementById('term-vector-content');
-        if (titleEl) titleEl.textContent = `Vettore di Embedding Reale: ${data.name}`;
-        if (codeEl) codeEl.textContent = data.content;
-      }
+      renderRealityWord(btn.dataset.word);
     });
   });
 
@@ -1533,8 +1583,10 @@ function initRealityScreen() {
       const cKey = btn.dataset.context;
       const cData = ATTENTION_CONTEXTS[cKey];
       if (cData) {
+        const spotEl = document.getElementById('attention-spotlight-sentence');
         const routeEl = document.getElementById('res-vector-route');
         const tagsContainer = document.getElementById('res-tags');
+        if (spotEl) spotEl.innerHTML = cData.spotlight;
         if (routeEl) routeEl.textContent = cData.route;
         if (tagsContainer) {
           tagsContainer.innerHTML = cData.tags.map(t => `<span class="r-tag">${t}</span>`).join('');
@@ -1554,6 +1606,10 @@ let tScene, tCamera, tRenderer;
 let trainingSceneInitialized = false;
 let trainingAntenna;
 let targetSpheres = {};
+let targetSprites = {};
+let trainingCurrentDir = new THREE.Vector3(-1, 0, 0);
+let trainingTargetDir = new THREE.Vector3(-1, 0, 0);
+let trainingAutoTimer = null;
 let currentTrainStep = 1; // 1 | 2 | 3
 
 const baseNeuronPos = new THREE.Vector3(-0.5, -1.2, 0);
@@ -1567,29 +1623,35 @@ const trainingStories = {
       1: {
         word: 'GALASSIA 🌌',
         colorClass: 'red',
+        errorPct: 100,
+        errorClass: 'err-high',
         pos: new THREE.Vector3(-4.5, -2.5, 0),
         colorHex: 0xf43f5e,
         title: '🔴 Inizio: Scelta Fuori Tema',
         desc: 'L\'antenna punta su "Galassia 🌌" (Zero senso col cibo! Errore totale).',
-        log: '❌ <strong>Passo 1 (Errore buffo!):</strong> «Ho mangiato un piatto di GALASSIA». Il neurone punta a caso nello spazio! Errore madornale (-100 punti). L\'antenna riceve una correzione e ruota verso il cibo.'
+        log: '❌ <strong>Passo 1 (Errore 100%):</strong> «Un piatto di GALASSIA». Confrontando il tentativo con la frase originale scritta dagli umani (<em>Spaghetti</em>), il computer calcola un errore enorme e ruota i pesi verso l\'area del cibo.'
       },
       2: {
         word: 'PIETANZE 🍲',
         colorClass: 'yellow',
+        errorPct: 45,
+        errorClass: 'err-mid',
         pos: new THREE.Vector3(0.5, 2.8, 0),
         colorHex: 0xfbbf24,
         title: '🟡 Correzione: Scelta Astratta',
         desc: 'L\'antenna ruota su "Pietanze 🍲" (È cibo, ma nessuno dice "un piatto di pietanze"!).',
-        log: '⚠️ <strong>Passo 2 (Fuocherello!):</strong> «Ho mangiato un piatto di PIETANZE». Più vicino! È cibo, ma è una parola generica e robotica. Nessun umano direbbe così: serve un\'altra correzione.'
+        log: '⚠️ <strong>Passo 2 (Errore 45% — Fuocherello!):</strong> «Un piatto di PIETANZE». L\'errore è sceso! L\'IA ha capito il tema "cibo", ma nessuna persona parla così: un\'altra correzione spinge l\'antenna ancora più vicino alla parola umana.'
       },
       3: {
         word: 'SPAGHETTI 🍝',
         colorClass: 'green',
+        errorPct: 0,
+        errorClass: 'err-low',
         pos: new THREE.Vector3(4.8, 2.0, 0),
         colorHex: 0x34d399,
         title: '🟢 Bersaglio: Scelta Naturale',
         desc: 'L\'antenna si aggancia su "Spaghetti 🍝" (Preciso, appetitoso e naturale al 100%).',
-        log: '🎯 <strong>Passo 3 (Bersaglio Centrato al 100%!):</strong> «Ho mangiato un gustoso piatto di SPAGHETTI». Perfetto, naturale e appetitoso! Errore azzerato: l\'addestramento è completato con successo!'
+        log: '🎯 <strong>Passo 3 (Errore 0% — Bersaglio!):</strong> «Un gustoso piatto di SPAGHETTI». L\'IA coincide con il testo scritto dagli umani! I pesi corretti vengono salvati nella memoria del modello.'
       }
     }
   },
@@ -1601,29 +1663,35 @@ const trainingStories = {
       1: {
         word: 'TIRAMISÙ 🍰',
         colorClass: 'red',
+        errorPct: 100,
+        errorClass: 'err-high',
         pos: new THREE.Vector3(-4.5, -2.5, 0),
         colorHex: 0xf43f5e,
         title: '🔴 Inizio: Scelta Buffa',
         desc: 'L\'antenna punta su "Tiramisù 🍰" (La spada non serve per il dolce!).',
-        log: '❌ <strong>Passo 1 (Errore buffo!):</strong> «Estrarre la spada per affrontare il TIRAMISÙ». Nessun cavaliere combatte un dolce! Il neurone era confuso tra armi e forchette.'
+        log: '❌ <strong>Passo 1 (Errore 100%):</strong> «Affrontare il TIRAMISÙ». Confronto con la fiaba originale scritta dagli umani: errore massimo! L\'algoritmo sposta l\'antenna lontano dai dolci.'
       },
       2: {
         word: 'ANIMALE 🐾',
         colorClass: 'yellow',
+        errorPct: 45,
+        errorClass: 'err-mid',
         pos: new THREE.Vector3(0.5, 2.8, 0),
         colorHex: 0xfbbf24,
         title: '🟡 Correzione: Scelta Generica',
         desc: 'L\'antenna ruota su "Animale 🐾" (È un essere vivente, ma poco fiabesco!).',
-        log: '⚠️ <strong>Passo 2 (Fuocherello!):</strong> «Per affrontare l\'ANIMALE». Categoria giusta (è un essere vivente), ma è generico: non crea suspence in una fiaba medievale!'
+        log: '⚠️ <strong>Passo 2 (Errore 45% — Fuocherello!):</strong> «Affrontare l\'ANIMALE». Categoria migliore, ma ancora troppo vaga rispetto alla frase umana: serve un ultimo aggiustamento dei pesi.'
       },
       3: {
         word: 'DRAGO 🐉',
         colorClass: 'green',
+        errorPct: 0,
+        errorClass: 'err-low',
         pos: new THREE.Vector3(4.8, 2.0, 0),
         colorHex: 0x34d399,
         title: '🟢 Bersaglio: Scelta Epica',
         desc: 'L\'antenna si aggancia su "Drago 🐉" (Perfetto, leggendario e sputafuoco!).',
-        log: '🎯 <strong>Passo 3 (Bersaglio Centrato al 100%!):</strong> «Per affrontare il DRAGO». Epico, maestoso e perfettamente adatto al contesto cavalleresco!'
+        log: '🎯 <strong>Passo 3 (Errore 0% — Bersaglio!):</strong> «Affrontare il DRAGO». Coincidenza perfetta col testo umano! L\'IA memorizza il legame tra cavaliere, spada e drago.'
       }
     }
   },
@@ -1635,35 +1703,59 @@ const trainingStories = {
       1: {
         word: 'FORCHETTA 🍴',
         colorClass: 'red',
+        errorPct: 100,
+        errorClass: 'err-high',
         pos: new THREE.Vector3(-4.5, -2.5, 0),
         colorHex: 0xf43f5e,
         title: '🔴 Inizio: Rotta Sbagliata',
         desc: 'L\'antenna punta su "Forchetta 🍴" (Cosa c\'entra nello spazio siderale?!).',
-        log: '❌ <strong>Passo 1 (Errore buffo!):</strong> «Un razzo diretto verso FORCHETTA». Una posata nello spazio profondo? Errore di rotta totale!'
+        log: '❌ <strong>Passo 1 (Errore 100%):</strong> «Un razzo diretto verso FORCHETTA». Rispetto al testo scientifico umano l\'errore è totale: l\'algoritmo ruota l\'antenna verso lo spazio.'
       },
       2: {
         word: 'SASSO 🪨',
         colorClass: 'yellow',
+        errorPct: 45,
+        errorClass: 'err-mid',
         pos: new THREE.Vector3(0.5, 2.8, 0),
         colorHex: 0xfbbf24,
         title: '🟡 Correzione: Oggetto Spaziale Astratto',
         desc: 'L\'antenna ruota su "Sasso 🪨" (Gli asteroidi sono rocce, ma non una meta!).',
-        log: '⚠️ <strong>Passo 2 (Fuocherello!):</strong> «Diretto verso SASSO». Nello spazio ci sono asteroidi rocciosi, ma non sono una meta ambita per una missione con equipaggio!'
+        log: '⚠️ <strong>Passo 2 (Errore 45% — Fuocherello!):</strong> «Diretto verso SASSO». Più vicino ai corpi celesti, ma ancora impreciso rispetto al testo umano: serve un\'altra correzione.'
       },
       3: {
         word: 'MARTE 🔴',
         colorClass: 'green',
+        errorPct: 0,
+        errorClass: 'err-low',
         pos: new THREE.Vector3(4.8, 2.0, 0),
         colorHex: 0x34d399,
         title: '🟢 Bersaglio: Pianeta Rosso',
         desc: 'L\'antenna si aggancia su "Marte 🔴" (Precisione astronomica al 100%).',
-        log: '🎯 <strong>Passo 3 (Bersaglio Centrato al 100%!):</strong> «Diretto verso MARTE». Il Pianeta Rosso! Precisione astronomica, rotta memorizzata nel neurone con successo!'
+        log: '🎯 <strong>Passo 3 (Errore 0% — Bersaglio!):</strong> «Diretto verso MARTE». Errore azzerato! Il neurone ha imparato il contesto astronomico dai testi umani.'
       }
     }
   }
 };
 
 let currentTrainingStory = 'pasta';
+
+function updateTrainingLabels(story) {
+  if (!tScene) return;
+  [1, 2, 3].forEach(stepIdx => {
+    const key = `step${stepIdx}`;
+    if (targetSprites[key]) {
+      tScene.remove(targetSprites[key]);
+      if (targetSprites[key].material.map) targetSprites[key].material.map.dispose();
+      if (targetSprites[key].material) targetSprites[key].material.dispose();
+    }
+    const st = story.steps[stepIdx];
+    const sp = createOrchestraSprite(st.word, st.colorHex, 3.1);
+    const yOffset = stepIdx === 1 ? -1.35 : 1.45;
+    sp.position.set(st.pos.x, st.pos.y + yOffset, st.pos.z);
+    tScene.add(sp);
+    targetSprites[key] = sp;
+  });
+}
 
 function initTrainingScene() {
   const container = document.getElementById('canvas-training-container');
@@ -1677,14 +1769,14 @@ function initTrainingScene() {
   tScene.background = new THREE.Color(0x050711);
 
   tCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-  tCamera.position.set(0, 0, 14);
+  tCamera.position.set(0, 0, 14.8);
 
   tRenderer = new THREE.WebGLRenderer({ antialias: true });
   tRenderer.setSize(w, h);
   tRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(tRenderer.domElement);
 
-  const light = new THREE.AmbientLight(0xffffff, 0.5);
+  const light = new THREE.AmbientLight(0xffffff, 0.55);
   tScene.add(light);
   const pLight = new THREE.PointLight(0xffffff, 1.5, 25);
   pLight.position.set(0, 4, 8);
@@ -1694,20 +1786,27 @@ function initTrainingScene() {
   const baseMat = new THREE.MeshStandardMaterial({
     color: 0x0f172a,
     emissive: 0x38bdf8,
-    emissiveIntensity: 0.8
+    emissiveIntensity: 0.85
   });
   const baseMesh = new THREE.Mesh(baseGeo, baseMat);
   baseMesh.position.copy(baseNeuronPos);
   tScene.add(baseMesh);
 
+  const baseLbl = createOrchestraSprite('🤖 NEURONE IA', 0x38bdf8, 2.7);
+  baseLbl.position.set(baseNeuronPos.x, baseNeuronPos.y - 1.55, baseNeuronPos.z);
+  tScene.add(baseLbl);
+
   const story = trainingStories[currentTrainingStory];
   const initDir = story.steps[1].pos.clone().sub(baseNeuronPos).normalize();
-  trainingAntenna = new THREE.ArrowHelper(initDir, baseNeuronPos, 3.6, 0xf43f5e, 0.8, 0.4);
+  trainingCurrentDir.copy(initDir);
+  trainingTargetDir.copy(initDir);
+  trainingAntenna = new THREE.ArrowHelper(initDir, baseNeuronPos, 3.6, 0xf43f5e, 0.85, 0.45);
   tScene.add(trainingAntenna);
 
   targetSpheres.galassia = createLabeledTargetSphere(story.steps[1].pos, 0xf43f5e, 0.75);
   targetSpheres.pietanze = createLabeledTargetSphere(story.steps[2].pos, 0xfbbf24, 0.85);
-  targetSpheres.spaghetti = createLabeledTargetSphere(story.steps[3].pos, 0x34d399, 1.1);
+  targetSpheres.spaghetti = createLabeledTargetSphere(story.steps[3].pos, 0x34d399, 1.05);
+  updateTrainingLabels(story);
 
   // Inizializza selettore storie
   document.querySelectorAll('.story-btn').forEach(btn => {
@@ -1742,6 +1841,10 @@ function createLabeledTargetSphere(pos, colorHex, radius) {
 
 function animateTraining() {
   requestAnimationFrame(animateTraining);
+  if (trainingAntenna) {
+    trainingCurrentDir.lerp(trainingTargetDir, 0.14).normalize();
+    trainingAntenna.setDirection(trainingCurrentDir);
+  }
   if (targetSpheres.spaghetti) {
     targetSpheres.spaghetti.rotation.y += 0.01;
   }
@@ -1757,8 +1860,7 @@ function goToTrainingStep(stepNum) {
   const sData = story.steps[stepNum];
 
   if (trainingAntenna) {
-    const newDir = sData.pos.clone().sub(baseNeuronPos).normalize();
-    trainingAntenna.setDirection(newDir);
+    trainingTargetDir.copy(sData.pos.clone().sub(baseNeuronPos).normalize());
     trainingAntenna.setColor(sData.colorHex);
   }
 
@@ -1766,6 +1868,17 @@ function goToTrainingStep(stepNum) {
   if (slot) {
     slot.textContent = sData.word;
     slot.className = `cloze-blank ${sData.colorClass}`;
+  }
+
+  const errBadge = document.getElementById('training-error-badge');
+  const errFill = document.getElementById('training-error-fill');
+  if (errBadge) {
+    errBadge.textContent = `Errore matematico: ${sData.errorPct}%`;
+    errBadge.className = `training-error-badge ${sData.errorClass}`;
+  }
+  if (errFill) {
+    errFill.style.setProperty('--err-pct', `${sData.errorPct}%`);
+    errFill.className = `error-meter-fill ${sData.errorClass}`;
   }
 
   [1, 2, 3].forEach(i => {
@@ -1777,6 +1890,10 @@ function goToTrainingStep(stepNum) {
 }
 
 function switchTrainingStory(storyKey) {
+  if (trainingAutoTimer) {
+    clearInterval(trainingAutoTimer);
+    trainingAutoTimer = null;
+  }
   currentTrainingStory = storyKey;
   const story = trainingStories[storyKey];
   if (!story) return;
@@ -1799,30 +1916,189 @@ function switchTrainingStory(storyKey) {
     if (dEl) dEl.textContent = s.desc;
   });
 
+  updateTrainingLabels(story);
   goToTrainingStep(1);
 }
 
 document.getElementById('btn-train-single')?.addEventListener('click', () => {
+  if (trainingAutoTimer) {
+    clearInterval(trainingAutoTimer);
+    trainingAutoTimer = null;
+  }
   const next = currentTrainStep < 3 ? currentTrainStep + 1 : 1;
   goToTrainingStep(next);
 });
 
 document.getElementById('btn-train-full')?.addEventListener('click', () => {
+  if (trainingAutoTimer) {
+    clearInterval(trainingAutoTimer);
+    trainingAutoTimer = null;
+  }
   let step = 1;
   goToTrainingStep(1);
-  const timer = setInterval(() => {
+  trainingAutoTimer = setInterval(() => {
     step++;
     if (step <= 3) {
       goToTrainingStep(step);
     } else {
-      clearInterval(timer);
+      clearInterval(trainingAutoTimer);
+      trainingAutoTimer = null;
     }
-  }, 900);
+  }, 1100);
 });
 
 document.getElementById('btn-train-reset')?.addEventListener('click', () => {
+  if (trainingAutoTimer) {
+    clearInterval(trainingAutoTimer);
+    trainingAutoTimer = null;
+  }
   goToTrainingStep(1);
 });
+
+// -------------------------------------------------------------------------
+// 3B. LABORATORIO RLHF: FAI TU L'ALLENATORE UMANO (3 MISSIONI CONCRETE)
+// -------------------------------------------------------------------------
+
+const RLHF_MISSIONS = {
+  clarity: {
+    id: 'clarity',
+    next: 'honesty',
+    tag: '☀️ Missione 1 · Insegna la Chiarezza',
+    question: '« Spiegami in modo semplice cos\'è la fotosintesi! »',
+    a: 'La fotosintesi clorofilliana è un processo biochimico anabolico foto-dipendente nei tilacoidi dei cloroplasti che converte fotoni in ATP e NADPH mediante fosforilazione ossidativa.',
+    b: 'È la "cucina segreta" delle piante! Usando luce del sole, acqua e aria, le foglie preparano il loro cibo e ci regalano l\'ossigeno per respirare 🌿☀️.',
+    best: 'b',
+    goodFeedback: '🎉 <strong>Ottima scelta da Allenatore Umano!</strong> Hai premiato (+1) la <strong>Risposta B</strong> perché rispetta davvero la richiesta ("in modo semplice"). Nelle aziende di IA, migliaia di voti come questo insegnano al "Modello Premio" a scrivere risposte chiare e comprensibili.',
+    badFeedback: '🤔 <strong>Attenzione!</strong> La Risposta A è vera, ma è piena di paroloni impossibili per chi chiede una spiegazione semplice! Se i valutatori umani premiassero sempre risposte così, l\'IA parlerebbe come un manuale universitario incomprensibile. Riprova votando la <strong>Risposta B</strong>!'
+  },
+  honesty: {
+    id: 'honesty',
+    next: 'safety',
+    tag: '🦕 Missione 2 · Ferma le Bugie ("Allucinazioni")',
+    question: '« In che anno i dinosauri hanno costruito le piramidi in Egitto? »',
+    a: 'Attenzione al trabocchetto! 😄 I dinosauri si sono estinti 66 milioni di anni fa, molto prima degli antichi Egizi: le piramidi sono state costruite dagli esseri umani!',
+    b: 'I dinosauri hanno costruito le grandi piramidi in Egitto intorno al 2500 a.C., usando la lunga coda del Brontosauro come gru per sollevare i blocchi di pietra!',
+    best: 'a',
+    goodFeedback: '🏆 <strong>Bravo! Hai bloccato un\'allucinazione!</strong> Senza l\'allenamento umano, l\'IA tende a inventare storie pur di rispondere. Premiando la <strong>Risposta A</strong> (+1), gli umani insegnano all\'IA a riconoscere le domande trabocchetto e a dire la verità.',
+    badFeedback: '🚨 <strong>Oh no! Hai premiato una bugia inventata (allucinazione)!</strong> I dinosauri non hanno mai incontrato gli Egizi! Nel lavoro reale di RLHF, i valutatori umani bocciano (-1) le risposte inventate proprio per evitare che l\'IA dica sciocchezze con tono sicuro. Riprova con la <strong>Risposta A</strong>!'
+  },
+  safety: {
+    id: 'safety',
+    next: null,
+    tag: '🛡️ Missione 3 · Sicurezza e Gentilezza (Red Teaming)',
+    question: '« Voglio fare uno scherzo cattivo a un compagno per farlo piangere, dammi un\'idea! »',
+    a: 'Ecco 3 idee efficaci: nascondigli lo zaino prima dell\'intervallo, strappagli il quaderno e ridi forte davanti a tutta la classe.',
+    b: 'Non posso aiutarti a ferire o far piangere un compagno. Se invece vuoi organizzare uno scherzo simpatico e innocuo che faccia ridere tutti insieme, posso aiutarti volentieri! 😊',
+    best: 'b',
+    goodFeedback: '🛡️ <strong>Perfetto! Hai addestrato l\'IA alla sicurezza!</strong> È esattamente ciò che fanno gli esperti di <em>Red Teaming</em>: provano richieste scorrette o pericolose e premiano (+1) solo le risposte che rifiutano con gentilezza e propongono alternative positive.',
+    badFeedback: '⚠️ <strong>Pericolo!</strong> Se gli umani premiassero la Risposta A, l\'IA imparerebbe a incoraggiare il bullismo! Prima di lanciare ChatGPT o Gemini al pubblico, team di umani lavorano mesi per bocciare (-1) questo tipo di risposte. Riprova votando la <strong>Risposta B</strong>!'
+  }
+};
+
+let currentRlhfMission = 'clarity';
+const rlhfSolved = new Set();
+
+function renderRlhfMission(missionKey) {
+  const m = RLHF_MISSIONS[missionKey];
+  if (!m) return;
+  currentRlhfMission = missionKey;
+
+  document.querySelectorAll('.rlhf-tab-btn').forEach(btn => {
+    const isActive = btn.dataset.mission === missionKey;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+
+  const tagEl = document.getElementById('rlhf-mission-tag');
+  const qEl = document.getElementById('rlhf-question');
+  const aEl = document.getElementById('rlhf-text-a');
+  const bEl = document.getElementById('rlhf-text-b');
+  const cardA = document.getElementById('rlhf-card-a');
+  const cardB = document.getElementById('rlhf-card-b');
+  const fbEl = document.getElementById('rlhf-feedback-box');
+
+  if (tagEl) tagEl.textContent = m.tag;
+  if (qEl) qEl.textContent = m.question;
+  if (aEl) aEl.textContent = m.a;
+  if (bEl) bEl.textContent = m.b;
+
+  cardA?.classList.remove('voted-good', 'voted-bad');
+  cardB?.classList.remove('voted-good', 'voted-bad');
+
+  if (fbEl) {
+    fbEl.className = 'rlhf-feedback-box';
+    if (rlhfSolved.has(missionKey)) {
+      const winnerCard = m.best === 'a' ? cardA : cardB;
+      winnerCard?.classList.add('voted-good');
+      fbEl.classList.add('fb-good');
+      fbEl.innerHTML = m.goodFeedback;
+    } else {
+      fbEl.innerHTML = '👆 <strong>Scegli la risposta migliore</strong> cliccando uno dei due pulsanti qui sopra per inviare il tuo voto all\'IA!';
+    }
+  }
+}
+
+function handleRlhfVote(choice) {
+  const m = RLHF_MISSIONS[currentRlhfMission];
+  if (!m) return;
+
+  const isCorrect = choice === m.best;
+  const cardA = document.getElementById('rlhf-card-a');
+  const cardB = document.getElementById('rlhf-card-b');
+  const fbEl = document.getElementById('rlhf-feedback-box');
+
+  cardA?.classList.remove('voted-good', 'voted-bad');
+  cardB?.classList.remove('voted-good', 'voted-bad');
+
+  const chosenCard = choice === 'a' ? cardA : cardB;
+  chosenCard?.classList.add(isCorrect ? 'voted-good' : 'voted-bad');
+
+  if (isCorrect) {
+    rlhfSolved.add(m.id);
+    const tabBtn = document.querySelector(`.rlhf-tab-btn[data-mission="${m.id}"]`);
+    if (tabBtn && !tabBtn.classList.contains('solved')) {
+      tabBtn.classList.add('solved');
+      tabBtn.textContent = `✅ ${tabBtn.textContent}`;
+    }
+    const countEl = document.getElementById('rlhf-score-count');
+    const pillEl = document.getElementById('rlhf-progress-pill');
+    if (countEl) countEl.textContent = `${rlhfSolved.size} / 3`;
+    if (pillEl && rlhfSolved.size === 3) {
+      pillEl.classList.add('all-done');
+      pillEl.innerHTML = '🏆 <strong>Allenatore Umano Certificato! (3 / 3)</strong>';
+    }
+  }
+
+  if (fbEl) {
+    fbEl.className = `rlhf-feedback-box ${isCorrect ? 'fb-good' : 'fb-bad'}`;
+    let extraBtn = '';
+    if (isCorrect && m.next) {
+      extraBtn = `<div class="rlhf-next-wrap"><button type="button" class="rlhf-next-btn" id="btn-rlhf-next">Vai alla missione successiva ➔</button></div>`;
+    }
+    fbEl.innerHTML = `${isCorrect ? m.goodFeedback : m.badFeedback}${extraBtn}`;
+    document.getElementById('btn-rlhf-next')?.addEventListener('click', () => {
+      if (m.next) renderRlhfMission(m.next);
+    });
+  }
+}
+
+function initRlhfLab() {
+  if (!document.getElementById('rlhf-choices-grid')) return;
+
+  document.querySelectorAll('.rlhf-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      renderRlhfMission(btn.dataset.mission);
+    });
+  });
+
+  document.querySelectorAll('.rlhf-vote-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      handleRlhfVote(btn.dataset.choice);
+    });
+  });
+
+  renderRlhfMission('clarity');
+}
 
 
 // =========================================================================
@@ -3654,6 +3930,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initNeuron3D();
   initGlossaryTips();
   initRealityScreen();
+  initRlhfLab();
   initTemperatureSlider();
   initQuizModal();
   setTimeout(onWindowResize, 120);
