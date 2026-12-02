@@ -2,6 +2,26 @@
 // NEUROSCOPE 3D: Architettura Integrata delle 4 Schermate Didattiche
 // =========================================================================
 
+// Utility sicurezza WebGL / offline
+function hasThree3D() {
+  return typeof THREE !== 'undefined';
+}
+
+function makeVec3(x, y, z) {
+  return hasThree3D() ? new THREE.Vector3(x, y, z) : { x, y, z };
+}
+
+function renderWebGLFallback(container, label) {
+  if (!container) return;
+  container.innerHTML = `
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:280px;padding:1.5rem;text-align:center;color:#94a3b8;gap:0.6rem;">
+      <div style="font-size:2rem;" aria-hidden="true">🖥️</div>
+      <strong style="color:#f8fafc;">Vista 3D (${label}) non disponibile</strong>
+      <p style="max-width:360px;font-size:0.88rem;line-height:1.45;">Questo browser o dispositivo non supporta WebGL oppure la libreria 3D non è disponibile. Puoi comunque usare tutti i controlli, le schede interattive, il laboratorio RLHF e il quiz!</p>
+    </div>
+  `;
+}
+
 // Gestione Navigazione a Schede
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -139,7 +159,7 @@ const detectivePresets = {
     sensorLabels: {
       s1: '🌌 Canale A: Viaggia nello spazio profondo?',
       s2: '🔥 Canale B: Ha motori potenti per vincere la gravità?',
-      s3: '👨‍🚀 Canale C: Trasporta astronauti o satelliti?'
+      s3: '🌤️ Canale C: Si alza in volo nel cielo?'
     },
     levels: {
       total: {
@@ -203,8 +223,25 @@ function initNeuron3D() {
   const container = document.getElementById('canvas3d-container');
   if (!container) return;
 
+  if (!hasThree3D()) {
+    renderWebGLFallback(container, 'Neurone 3D');
+    setDetectiveStandby();
+    initDetectiveEvents();
+    return;
+  }
+
   const w = container.clientWidth || 600;
   const h = container.clientHeight || 500;
+
+  try {
+    nRenderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (err) {
+    console.warn('WebGL non disponibile per il Neurone 3D:', err);
+    renderWebGLFallback(container, 'Neurone 3D');
+    setDetectiveStandby();
+    initDetectiveEvents();
+    return;
+  }
 
   nScene = new THREE.Scene();
   nScene.background = new THREE.Color(0x03050a);
@@ -212,7 +249,6 @@ function initNeuron3D() {
   nCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   nCamera.position.set(0, 0, 14.5);
 
-  nRenderer = new THREE.WebGLRenderer({ antialias: true });
   nRenderer.setSize(w, h);
   nRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(nRenderer.domElement);
@@ -766,13 +802,52 @@ function getSemanticColor(t) {
   return new THREE.Color().setHSL(h, s, l);
 }
 
+function bindMapUIControls() {
+  // Pulsanti Filtro Corridoi
+  document.querySelectorAll('.bridge-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.bridge-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.route-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      highlightBridge(btn.dataset.bridge);
+      const infoBox = document.getElementById('route-info-box');
+      if (infoBox) infoBox.style.display = 'none';
+    });
+  });
+
+  // Pulsanti Rotte Segrete (Caccia al Tesoro dei Significati per Ragazzi)
+  document.querySelectorAll('.route-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activateSecretRoute(btn.dataset.route);
+    });
+  });
+
+  // Inizializza lo Switch di Realtà (Modello 3D vs Dentro la Macchina)
+  initRealityScreen();
+}
+
 function initMapScene() {
   const container = document.getElementById('canvas-map-container');
   if (!container || mapSceneInitialized) return;
   mapSceneInitialized = true;
 
+  if (!hasThree3D()) {
+    renderWebGLFallback(container, 'Mappa 3D dei Concetti');
+    bindMapUIControls();
+    return;
+  }
+
   const w = container.clientWidth || 600;
   const h = container.clientHeight || 540;
+
+  try {
+    mapRenderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (err) {
+    console.warn('WebGL non disponibile per la Mappa 3D:', err);
+    renderWebGLFallback(container, 'Mappa 3D dei Concetti');
+    bindMapUIControls();
+    return;
+  }
 
   mapScene = new THREE.Scene();
   mapScene.background = new THREE.Color(0x02040a);
@@ -780,7 +855,6 @@ function initMapScene() {
   mapCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   mapCamera.position.set(0, 0, currentCameraZ);
 
-  mapRenderer = new THREE.WebGLRenderer({ antialias: true });
   mapRenderer.setSize(w, h);
   mapRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(mapRenderer.domElement);
@@ -889,27 +963,7 @@ function initMapScene() {
     });
   }
 
-  // Pulsanti Filtro Corridoi
-  document.querySelectorAll('.bridge-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.bridge-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.route-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      highlightBridge(btn.dataset.bridge);
-      const infoBox = document.getElementById('route-info-box');
-      if (infoBox) infoBox.style.display = 'none';
-    });
-  });
-
-  // Pulsanti Rotte Segrete (Caccia al Tesoro dei Significati per Ragazzi)
-  document.querySelectorAll('.route-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activateSecretRoute(btn.dataset.route);
-    });
-  });
-
-  // Inizializza lo Switch di Realtà (Modello 3D vs Dentro la Macchina)
-  initRealityScreen();
+  bindMapUIControls();
 
   animateMap();
 }
@@ -1607,12 +1661,12 @@ let trainingSceneInitialized = false;
 let trainingAntenna;
 let targetSpheres = {};
 let targetSprites = {};
-let trainingCurrentDir = new THREE.Vector3(-1, 0, 0);
-let trainingTargetDir = new THREE.Vector3(-1, 0, 0);
+let trainingCurrentDir = makeVec3(-1, 0, 0);
+let trainingTargetDir = makeVec3(-1, 0, 0);
 let trainingAutoTimer = null;
 let currentTrainStep = 1; // 1 | 2 | 3
 
-const baseNeuronPos = new THREE.Vector3(-0.5, -1.2, 0);
+const baseNeuronPos = makeVec3(-0.5, -1.2, 0);
 
 const trainingStories = {
   pasta: {
@@ -1625,7 +1679,7 @@ const trainingStories = {
         colorClass: 'red',
         errorPct: 100,
         errorClass: 'err-high',
-        pos: new THREE.Vector3(-4.5, -2.5, 0),
+        pos: makeVec3(-4.5, -2.5, 0),
         colorHex: 0xf43f5e,
         title: '🔴 Inizio: Scelta Fuori Tema',
         desc: 'L\'antenna punta su "Galassia 🌌" (Zero senso col cibo! Errore totale).',
@@ -1636,7 +1690,7 @@ const trainingStories = {
         colorClass: 'yellow',
         errorPct: 45,
         errorClass: 'err-mid',
-        pos: new THREE.Vector3(0.5, 2.8, 0),
+        pos: makeVec3(0.5, 2.8, 0),
         colorHex: 0xfbbf24,
         title: '🟡 Correzione: Scelta Astratta',
         desc: 'L\'antenna ruota su "Pietanze 🍲" (È cibo, ma nessuno dice "un piatto di pietanze"!).',
@@ -1647,7 +1701,7 @@ const trainingStories = {
         colorClass: 'green',
         errorPct: 0,
         errorClass: 'err-low',
-        pos: new THREE.Vector3(4.8, 2.0, 0),
+        pos: makeVec3(4.8, 2.0, 0),
         colorHex: 0x34d399,
         title: '🟢 Bersaglio: Scelta Naturale',
         desc: 'L\'antenna si aggancia su "Spaghetti 🍝" (Preciso, appetitoso e naturale al 100%).',
@@ -1665,7 +1719,7 @@ const trainingStories = {
         colorClass: 'red',
         errorPct: 100,
         errorClass: 'err-high',
-        pos: new THREE.Vector3(-4.5, -2.5, 0),
+        pos: makeVec3(-4.5, -2.5, 0),
         colorHex: 0xf43f5e,
         title: '🔴 Inizio: Scelta Buffa',
         desc: 'L\'antenna punta su "Tiramisù 🍰" (La spada non serve per il dolce!).',
@@ -1676,7 +1730,7 @@ const trainingStories = {
         colorClass: 'yellow',
         errorPct: 45,
         errorClass: 'err-mid',
-        pos: new THREE.Vector3(0.5, 2.8, 0),
+        pos: makeVec3(0.5, 2.8, 0),
         colorHex: 0xfbbf24,
         title: '🟡 Correzione: Scelta Generica',
         desc: 'L\'antenna ruota su "Animale 🐾" (È un essere vivente, ma poco fiabesco!).',
@@ -1687,7 +1741,7 @@ const trainingStories = {
         colorClass: 'green',
         errorPct: 0,
         errorClass: 'err-low',
-        pos: new THREE.Vector3(4.8, 2.0, 0),
+        pos: makeVec3(4.8, 2.0, 0),
         colorHex: 0x34d399,
         title: '🟢 Bersaglio: Scelta Epica',
         desc: 'L\'antenna si aggancia su "Drago 🐉" (Perfetto, leggendario e sputafuoco!).',
@@ -1705,7 +1759,7 @@ const trainingStories = {
         colorClass: 'red',
         errorPct: 100,
         errorClass: 'err-high',
-        pos: new THREE.Vector3(-4.5, -2.5, 0),
+        pos: makeVec3(-4.5, -2.5, 0),
         colorHex: 0xf43f5e,
         title: '🔴 Inizio: Rotta Sbagliata',
         desc: 'L\'antenna punta su "Forchetta 🍴" (Cosa c\'entra nello spazio siderale?!).',
@@ -1716,7 +1770,7 @@ const trainingStories = {
         colorClass: 'yellow',
         errorPct: 45,
         errorClass: 'err-mid',
-        pos: new THREE.Vector3(0.5, 2.8, 0),
+        pos: makeVec3(0.5, 2.8, 0),
         colorHex: 0xfbbf24,
         title: '🟡 Correzione: Oggetto Spaziale Astratto',
         desc: 'L\'antenna ruota su "Sasso 🪨" (Gli asteroidi sono rocce, ma non una meta!).',
@@ -1727,7 +1781,7 @@ const trainingStories = {
         colorClass: 'green',
         errorPct: 0,
         errorClass: 'err-low',
-        pos: new THREE.Vector3(4.8, 2.0, 0),
+        pos: makeVec3(4.8, 2.0, 0),
         colorHex: 0x34d399,
         title: '🟢 Bersaglio: Pianeta Rosso',
         desc: 'L\'antenna si aggancia su "Marte 🔴" (Precisione astronomica al 100%).',
@@ -1762,8 +1816,30 @@ function initTrainingScene() {
   if (!container || trainingSceneInitialized) return;
   trainingSceneInitialized = true;
 
+  // Inizializza selettore storie (funziona anche senza WebGL)
+  document.querySelectorAll('.story-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchTrainingStory(btn.dataset.story);
+    });
+  });
+
+  if (!hasThree3D()) {
+    renderWebGLFallback(container, 'Simulatore 3D Addestramento');
+    goToTrainingStep(1);
+    return;
+  }
+
   const w = container.clientWidth || 500;
   const h = container.clientHeight || 500;
+
+  try {
+    tRenderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (err) {
+    console.warn('WebGL non disponibile per l\'Addestramento 3D:', err);
+    renderWebGLFallback(container, 'Simulatore 3D Addestramento');
+    goToTrainingStep(1);
+    return;
+  }
 
   tScene = new THREE.Scene();
   tScene.background = new THREE.Color(0x050711);
@@ -1771,7 +1847,6 @@ function initTrainingScene() {
   tCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   tCamera.position.set(0, 0, 14.8);
 
-  tRenderer = new THREE.WebGLRenderer({ antialias: true });
   tRenderer.setSize(w, h);
   tRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(tRenderer.domElement);
@@ -1807,13 +1882,6 @@ function initTrainingScene() {
   targetSpheres.pietanze = createLabeledTargetSphere(story.steps[2].pos, 0xfbbf24, 0.85);
   targetSpheres.spaghetti = createLabeledTargetSphere(story.steps[3].pos, 0x34d399, 1.05);
   updateTrainingLabels(story);
-
-  // Inizializza selettore storie
-  document.querySelectorAll('.story-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      switchTrainingStory(btn.dataset.story);
-    });
-  });
 
   animateTraining();
   goToTrainingStep(1);
@@ -1965,7 +2033,7 @@ const RLHF_MISSIONS = {
     next: 'honesty',
     tag: '☀️ Missione 1 · Insegna la Chiarezza',
     question: '« Spiegami in modo semplice cos\'è la fotosintesi! »',
-    a: 'La fotosintesi clorofilliana è un processo biochimico anabolico foto-dipendente nei tilacoidi dei cloroplasti che converte fotoni in ATP e NADPH mediante fosforilazione ossidativa.',
+    a: 'La fotosintesi clorofilliana è un processo biochimico anabolico foto-dipendente nei tilacoidi dei cloroplasti che converte fotoni in ATP e NADPH mediante fotofosforilazione.',
     b: 'È la "cucina segreta" delle piante! Usando luce del sole, acqua e aria, le foglie preparano il loro cibo e ci regalano l\'ossigeno per respirare 🌿☀️.',
     best: 'b',
     goodFeedback: '🎉 <strong>Ottima scelta da Allenatore Umano!</strong> Hai premiato (+1) la <strong>Risposta B</strong> perché rispetta davvero la richiesta ("in modo semplice"). Nelle aziende di IA, migliaia di voti come questo insegnano al "Modello Premio" a scrivere risposte chiare e comprensibili.',
@@ -2243,12 +2311,12 @@ const orchestraScenarios = {
         narrative: 'L\'insalata è femminile ed è cibo, ma il testo richiede esplicitamente l\'azione di «scaldarsi». Il Giudice Emozione rifiuta di accendersi.'
       },
       gelato: {
-        word: 'Gelato 🍦', label: 'GELATO 🍦', score: '-12', totalScoreNum: -12, statusType: 'veto',
-        verdictTitle: '⛔ DOPPIO VETO (EMOZIONE + GRAMMATICA)! (-12 Punti)',
-        ciboVote: { val: '+8', pass: true, text: 'È un alimento dolce commestibile' },
+        word: 'Gelato 🍦', label: 'GELATO 🍦', score: '-10', totalScoreNum: -10, statusType: 'veto',
+        verdictTitle: '⛔ DOPPIO VETO (EMOZIONE + GRAMMATICA)! (-10 Punti)',
+        ciboVote: { val: '+10', pass: true, text: 'È un alimento dolce commestibile' },
         emoVote: { val: '-10', pass: false, text: 'VETO: È FREDDO CONGELATO!' },
         gramVote: { val: '-10', pass: false, text: 'VETO: È MASCHILE! («un bel gelato»)' },
-        narrative: 'Solo il Giudice Cibo lancia un flebile raggio. Gli altri due giudici alzano un doppio sbarramento: è ghiacciato ed è maschile. Punteggio negativo, la parola rimane spenta!'
+        narrative: 'Solo il Giudice Cibo approva (+10). Gli altri due giudici alzano un doppio sbarramento (-10 e -10): è ghiacciato ed è maschile. Punteggio totale negativo (-10), la parola rimane spenta!'
       },
       coperta: {
         word: 'Coperta 🧣', label: 'COPERTA 🧣', score: '+10', totalScoreNum: 10, statusType: 'veto',
@@ -2267,12 +2335,12 @@ const orchestraScenarios = {
         narrative: 'Una doccia calda toglie il gelo, ma non si consuma a tavola: il neurone culinario alza immediatamente il suo sbarramento di veto.'
       },
       galassia: {
-        word: 'Galassia 🌌', label: 'GALASSIA 🌌', score: '0', totalScoreNum: 0, statusType: 'neutral',
-        verdictTitle: '🌌 ZERO RISONANZA (FUORI TEMA)! (0 Punti)',
+        word: 'Galassia 🌌', label: 'GALASSIA 🌌', score: '+10', totalScoreNum: 10, statusType: 'neutral',
+        verdictTitle: '🌌 FUORI TEMA: SOLO GRAMMATICA (+10 Punti)',
         ciboVote: { val: '0', pass: false, text: 'Nessuna relazione culinaria' },
         emoVote: { val: '0', pass: false, text: 'Nessuna relazione col calore' },
         gramVote: { val: '+10', pass: true, text: 'Femminile singolare' },
-        narrative: 'Nessuna affinità semantica o termica con la frase. Solo la concordanza morfologica è valida, ma la frase non riceve carica: l\'orchestra tace.'
+        narrative: 'Nessuna affinità semantica o termica con la frase (0 e 0). Solo la concordanza morfologica è valida (+10), troppo poco per superare la soglia: l\'orchestra scarta la parola.'
       }
     }
   },
@@ -2410,12 +2478,12 @@ const orchestraScenarios = {
         narrative: 'Un mago indossa tuniche e usa bastoni magici: la corazza appartiene al mondo dei guerrieri.'
       },
       galassia: {
-        word: 'Galassia 🌌', label: 'GALASSIA 🌌', score: '0', totalScoreNum: 0, statusType: 'neutral',
-        verdictTitle: '🌌 ZERO RISONANZA (0 Punti)',
+        word: 'Galassia 🌌', label: 'GALASSIA 🌌', score: '+10', totalScoreNum: 10, statusType: 'neutral',
+        verdictTitle: '🌌 FUORI TEMA: SOLO GRAMMATICA (+10 Punti)',
         ciboVote: { val: '0', pass: false, text: 'Nessuna relazione con la pozione del mago' },
         emoVote: { val: '0', pass: false, text: 'Troppo distante' },
         gramVote: { val: '+10', pass: true, text: 'Femminile singolare' },
-        narrative: 'Nessun legame logico o semantico: silenzio totale.'
+        narrative: 'Nessun legame logico o semantico (0 e 0): solo la grammatica approva (+10), troppo poco per superare la soglia.'
       }
     }
   },
@@ -2529,12 +2597,12 @@ const orchestraScenarios = {
         narrative: 'La parata la fa il portiere avversario! Il testo dice «calciò segnando...», quindi un giocatore non può "segnare una parata": il Giudice dell\'Azione Sportiva blocca il laser!'
       },
       ammonizione: {
-        word: 'Ammonizione 🟨', label: 'AMMONIZIONE 🟨', score: '+10', totalScoreNum: 10, statusType: 'veto',
-        verdictTitle: '🟨 BOCCIATO: NON SI SEGNA UN CARTELLINO! (+10 Punti)',
+        word: 'Ammonizione 🟨', label: 'AMMONIZIONE 🟨', score: '-10', totalScoreNum: -10, statusType: 'veto',
+        verdictTitle: '🟨 DOPPIO VETO: NON SI SEGNA UN CARTELLINO! (-10 Punti)',
         ciboVote: { val: '-10', pass: false, text: 'VETO: SANZIONE DELL\'ARBITRO! Non è un gol' },
         emoVote: { val: '-10', pass: false, text: 'Fallo o protesta negativa' },
         gramVote: { val: '+10', pass: true, text: 'Femminile singolare' },
-        narrative: 'L\'ammonizione è un cartellino dell\'arbitro, non un gol da esultare al novantesimo: l\'orchestra alza doppio veto.'
+        narrative: 'L\'ammonizione è un cartellino dell\'arbitro, non un gol da esultare al novantesimo: l\'orchestra alza doppio veto (-10 e -10, punteggio totale -10).'
       },
       pizza: {
         word: 'Pizza 🍕', label: 'PIZZA 🍕', score: '+10', totalScoreNum: 10, statusType: 'veto',
@@ -2545,20 +2613,20 @@ const orchestraScenarios = {
         narrative: 'La pizza è squisita dopo il match con i compagni di squadra, ma non si calcia dentro la porta da calcio!'
       },
       macchina: {
-        word: 'Macchina 🚗', label: 'MACCHINA 🚗', score: '0', totalScoreNum: 0, statusType: 'neutral',
-        verdictTitle: '🚗 ZERO RISONANZA NEL CALCIO (0 Punti)',
+        word: 'Macchina 🚗', label: 'MACCHINA 🚗', score: '+10', totalScoreNum: 10, statusType: 'neutral',
+        verdictTitle: '🚗 FUORI CONTESTO: SOLO GRAMMATICA (+10 Punti)',
         ciboVote: { val: '0', pass: false, text: 'Nessun legame con la rete di calcio' },
         emoVote: { val: '0', pass: false, text: 'Fuori contesto sportivo' },
         gramVote: { val: '+10', pass: true, text: 'Femminile singolare' },
-        narrative: 'Un veicolo non ha alcuna parentela con l\'azione di gioco: l\'orchestra non si attiva.'
+        narrative: 'Un veicolo non ha alcuna parentela con l\'azione di gioco (0 e 0): solo la grammatica coincide (+10), parola scartata.'
       },
       galassia: {
-        word: 'Galassia 🌌', label: 'GALASSIA 🌌', score: '0', totalScoreNum: 0, statusType: 'neutral',
-        verdictTitle: '🌌 ZERO RISONANZA (0 Punti)',
+        word: 'Galassia 🌌', label: 'GALASSIA 🌌', score: '+10', totalScoreNum: 10, statusType: 'neutral',
+        verdictTitle: '🌌 FUORI TEMA: SOLO GRAMMATICA (+10 Punti)',
         ciboVote: { val: '0', pass: false, text: 'Spazio profondo' },
         emoVote: { val: '0', pass: false, text: 'Nessun legame con lo stadio' },
         gramVote: { val: '+10', pass: true, text: 'Femminile singolare' },
-        narrative: 'Le stelle non giocano a calcio: zero probabilità.'
+        narrative: 'Le stelle non giocano a calcio (0 e 0): solo la grammatica è femminile (+10), probabilità zero.'
       }
     }
   }
@@ -2596,8 +2664,25 @@ function initOrchestraScene() {
   if (!container || orchestraSceneInitialized) return;
   orchestraSceneInitialized = true;
 
+  if (!hasThree3D()) {
+    renderWebGLFallback(container, 'Orchestra 3D');
+    setupWordBoxEvents();
+    setOrchestraStandby();
+    return;
+  }
+
   const w = container.clientWidth || 600;
   const h = container.clientHeight || 500;
+
+  try {
+    oRenderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (err) {
+    console.warn('WebGL non disponibile per l\'Orchestra 3D:', err);
+    renderWebGLFallback(container, 'Orchestra 3D');
+    setupWordBoxEvents();
+    setOrchestraStandby();
+    return;
+  }
 
   oScene = new THREE.Scene();
   oScene.background = new THREE.Color(0x04060d);
@@ -2605,7 +2690,6 @@ function initOrchestraScene() {
   oCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
   oCamera.position.set(0, 0.9, 15.0);
 
-  oRenderer = new THREE.WebGLRenderer({ antialias: true });
   oRenderer.setSize(w, h);
   oRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(oRenderer.domElement);
@@ -2804,6 +2888,7 @@ function createOrchestraSprite(text, colorHex, scaleW = 2.5) {
 }
 
 function updateTargetSprite(text, colorHex) {
+  if (!oGroup || !hasThree3D()) return;
   if (oTargetSprite) {
     oGroup.remove(oTargetSprite);
     if (oTargetSprite.material.map) oTargetSprite.material.map.dispose();
@@ -2989,38 +3074,40 @@ function selectOrchestraCandidate(candKey, customData = null) {
   }
   updateTargetSprite(data.label, 0xfbbf24);
 
-  const tPos = oTargetMesh.position;
+  const tPos = oTargetMesh ? oTargetMesh.position : null;
   const scen = orchestraScenarios[currentScenarioKey] || orchestraScenarios.winter;
 
-  // ANIMAZIONE SEQUENZIALE DEI 3 FASCI
-  // 1. Fascio Giudice 1 - Subito a t = 0ms
-  const t1 = setTimeout(() => {
-    const beamCibo = createLaserBeam(judgeMeshes.cibo.position, tPos, scen.judges.cibo.color, data.ciboVote.pass);
-    oGroup.add(beamCibo);
-    energyBeams.push(beamCibo);
-  }, 40);
-  orchestraTimeouts.push(t1);
+  if (tPos && oGroup && judgeMeshes.cibo && judgeMeshes.emo && judgeMeshes.gram) {
+    // ANIMAZIONE SEQUENZIALE DEI 3 FASCI
+    // 1. Fascio Giudice 1 - Subito a t = 0ms
+    const t1 = setTimeout(() => {
+      const beamCibo = createLaserBeam(judgeMeshes.cibo.position, tPos, scen.judges.cibo.color, data.ciboVote.pass);
+      oGroup.add(beamCibo);
+      energyBeams.push(beamCibo);
+    }, 40);
+    orchestraTimeouts.push(t1);
 
-  // 2. Fascio Giudice 2 - t = 180ms
-  const t2 = setTimeout(() => {
-    const beamEmo = createLaserBeam(judgeMeshes.emo.position, tPos, scen.judges.emo.color, data.emoVote.pass);
-    oGroup.add(beamEmo);
-    energyBeams.push(beamEmo);
-  }, 180);
-  orchestraTimeouts.push(t2);
+    // 2. Fascio Giudice 2 - t = 180ms
+    const t2 = setTimeout(() => {
+      const beamEmo = createLaserBeam(judgeMeshes.emo.position, tPos, scen.judges.emo.color, data.emoVote.pass);
+      oGroup.add(beamEmo);
+      energyBeams.push(beamEmo);
+    }, 180);
+    orchestraTimeouts.push(t2);
 
-  // 3. Fascio Giudice 3 (Grammatica) - t = 320ms
-  const t3 = setTimeout(() => {
-    const beamGram = createLaserBeam(judgeMeshes.gram.position, tPos, scen.judges.gram.color, data.gramVote.pass);
-    oGroup.add(beamGram);
-    energyBeams.push(beamGram);
-  }, 320);
-  orchestraTimeouts.push(t3);
+    // 3. Fascio Giudice 3 (Grammatica) - t = 320ms
+    const t3 = setTimeout(() => {
+      const beamGram = createLaserBeam(judgeMeshes.gram.position, tPos, scen.judges.gram.color, data.gramVote.pass);
+      oGroup.add(beamGram);
+      energyBeams.push(beamGram);
+    }, 320);
+    orchestraTimeouts.push(t3);
+  }
 
-  // 4. Risultato finale e impatto energetico - t = 460ms
+  // 4. Risultato finale e impatto energetico - t = 460ms (immediato se senza 3D)
   const t4 = setTimeout(() => {
     renderOrchestraVerdict(data);
-  }, 460);
+  }, tPos ? 460 : 80);
   orchestraTimeouts.push(t4);
 }
 
@@ -3099,7 +3186,7 @@ function renderOrchestraVerdict(data) {
         <span class="info-tip tip-down tip-right" tabindex="0">
           <span class="info-badge">?</span>
           <span class="tip-popover">
-            <span class="tip-header"><span>⚡ Dal Punteggio (+30) alla Percentuale (${probText})</span><span class="badge-tag">Logit ➔ Softmax</span></span>
+            <span class="tip-header"><span>⚡ Dal Punteggio (${data.score}) alla Percentuale (${probText})</span><span class="badge-tag">Logit ➔ Softmax</span></span>
             <span class="tip-row"><strong>Perché i Punti (+10 / -10)?</strong> I neuroni assegnano prima voti numerici grezzi (chiamati <em>Logit</em>).</span>
             <span class="tip-row"><strong>La Softmax e la Temperatura:</strong> La formula matematica Softmax trasforma i voti in probabilità. Con la manopola della temperatura puoi vedere come l'IA diventa più rigida o più fantasiosa!</span>
           </span>
@@ -3925,13 +4012,16 @@ function initGlossaryTips() {
   });
 }
 
-// Avvio applicazione
+// Avvio applicazione (ogni modulo è isolato così un errore 3D non blocca il resto)
 window.addEventListener('DOMContentLoaded', () => {
-  initNeuron3D();
-  initGlossaryTips();
-  initRealityScreen();
-  initRlhfLab();
-  initTemperatureSlider();
-  initQuizModal();
+  const safeInit = (fn, name) => {
+    try { fn(); } catch (err) { console.error(`Errore inizializzazione ${name}:`, err); }
+  };
+  safeInit(initNeuron3D, 'Neurone 3D');
+  safeInit(initGlossaryTips, 'Glossario');
+  safeInit(initRealityScreen, 'Schermo della Realtà');
+  safeInit(initRlhfLab, 'Laboratorio RLHF');
+  safeInit(initTemperatureSlider, 'Slider Temperatura');
+  safeInit(initQuizModal, 'Quiz');
   setTimeout(onWindowResize, 120);
 });
